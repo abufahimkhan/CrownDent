@@ -1,0 +1,6 @@
+{
+  "name": "CrownDent Dental Care",
+  "description": "CrownDent Dental Care in Mohammadpur, Dhaka — preventive, restorative, and surgical dental healthcare, doctor profiles, appointment requests, and clinic administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

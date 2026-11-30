@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    --font-body: 'Manrope', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    --font-bn: 'Hind Siliguri', 'Manrope', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: #172B38;
+    background-color: #F8FAFC;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .lang-bn {
+    font-family: var(--font-bn);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* --- Raw CSS Keyframes & Animations (GPU-composited transform/opacity) --- */
+
+@keyframes cdFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cdFadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cdFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes cdFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes cdKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1%, 0.5%, 0);
+  }
+}
+
+@keyframes cdSlideFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cdPulseRing {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+
+@keyframes cdGradientWave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes cdMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cdShimmerSweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+  }
+}
+
+.cd-animate-hero {
+  animation: cdFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cd-animate-hero-delay {
+  animation: cdFadeInScale 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.cd-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.cd-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.cd-stagger-1 { transition-delay: 60ms; }
+.cd-stagger-2 { transition-delay: 120ms; }
+.cd-stagger-3 { transition-delay: 180ms; }
+.cd-stagger-4 { transition-delay: 240ms; }
+.cd-stagger-5 { transition-delay: 300ms; }
+.cd-stagger-6 { transition-delay: 360ms; }
+
+.cd-float {
+  animation: cdFloat 6s ease-in-out infinite;
+}
+
+.cd-float-reverse {
+  animation: cdFloatReverse 7s ease-in-out infinite;
+}
+
+.cd-ken-burns {
+  animation: cdKenBurns 14s ease-in-out infinite alternate;
+}
+
+.cd-slide-fade {
+  animation: cdSlideFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cd-pulse-ring {
+  animation: cdPulseRing 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.cd-colorful-band {
+  background: linear-gradient(120deg, #103B4A 0%, #159C98 48%, #0F766E 76%, #103B4A 100%);
+  background-size: 220% 220%;
+  animation: cdGradientWave 12s ease infinite;
+}
+
+.cd-colorful-hero-bg {
+  background:
+    radial-gradient(circle at 8% 15%, rgba(21, 156, 152, 0.14), transparent 42%),
+    radial-gradient(circle at 92% 85%, rgba(14, 165, 233, 0.12), transparent 45%),
+    radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.1), transparent 36%),
+    #ffffff;
+}
+
+.cd-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cdMarqueeScroll 32s linear infinite;
+}
+
+.cd-marquee-container:hover .cd-marquee-track {
+  animation-play-state: paused;
+}
+
+.cd-card-interactive {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+.cd-card-interactive:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 14px 30px -12px rgba(16, 59, 74, 0.16);
+}
+
+.cd-shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.cd-shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: cdShimmerSweep 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cd-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

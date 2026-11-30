@@ -1,0 +1,150 @@
+import React from 'react';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { useClinic } from '../context/ClinicContext.tsx';
+import { UI_COPY, tText } from '../i18n/uiCopy.ts';
+import { CrownDentMark } from './ClinicArtwork.tsx';
+
+export const Footer: React.FC = () => {
+  const { lang, navigate, data } = useClinic();
+  const copy = UI_COPY[lang];
+  const { settings, treatments } = data;
+
+  const pageLinks = [
+    { label: copy.nav.home, to: '/' },
+    { label: copy.nav.about, to: '/about' },
+    { label: copy.nav.treatments, to: '/treatments' },
+    { label: copy.nav.doctors, to: '/doctors' },
+    { label: copy.nav.book, to: '/book-appointment' },
+    { label: copy.nav.gallery, to: '/gallery' },
+    { label: copy.nav.reviews, to: '/reviews' },
+    { label: copy.nav.blog, to: '/blog' },
+    { label: copy.nav.faq, to: '/faq' },
+    { label: copy.nav.contact, to: '/contact' },
+    { label: copy.nav.privacy, to: '/privacy-policy' },
+  ];
+
+  const featuredTreatments = treatments.slice(0, 6);
+
+  return (
+    <footer className="bg-[#103B4A] text-[#E8F6F4] pb-20 md:pb-0">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Brand summary */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2.5 text-white font-display font-bold text-lg">
+              <CrownDentMark className="w-7 h-7" />
+              <span>{tText(settings.brandName, lang)}</span>
+            </div>
+            <p className="text-sm text-[#E8F6F4]/80 leading-relaxed">
+              {tText(settings.tagline, lang)}. {copy.topBar.locationShort}.
+            </p>
+            <p className="text-xs text-[#9ADAD5]">
+              {tText(settings.workingDays, lang)} · {tText(settings.closedDay, lang)}
+            </p>
+            <div className="pt-2">
+              <a
+                href="/admin"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/admin');
+                }}
+                className="text-xs font-medium text-[#9ADAD5] hover:text-white underline underline-offset-4"
+              >
+                {copy.nav.admin}
+              </a>
+            </div>
+          </div>
+
+          {/* Clinic pages */}
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-4">{copy.footer.pagesTitle}</h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#E8F6F4]/80">
+              {pageLinks.map((link) => (
+                <li key={link.to}>
+                  <a
+                    href={link.to}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(link.to);
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Core treatments */}
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-4">{copy.footer.treatmentsTitle}</h3>
+            <ul className="space-y-2 text-sm text-[#E8F6F4]/80">
+              {featuredTreatments.map((t) => (
+                <li key={t.slug}>
+                  <a
+                    href={`/treatments/${t.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(`/treatments/${t.slug}`);
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {tText(t.name, lang)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact details */}
+          <div className="space-y-3 text-sm text-[#E8F6F4]/85">
+            <h3 className="text-sm font-semibold text-white mb-4">{copy.footer.contactTitle}</h3>
+            <div className="flex items-start gap-2.5">
+              <MapPin className="w-4 h-4 text-[#159C98] shrink-0 mt-0.5" />
+              <span className="leading-relaxed">{tText(settings.address, lang)}</span>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <Phone className="w-4 h-4 text-[#159C98] shrink-0 mt-0.5" />
+              <div className="space-y-1 tabular-nums">
+                {settings.phones.map((ph) => (
+                  <a key={ph} href={`tel:${ph}`} className="block hover:text-white transition-colors">
+                    {ph}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <Mail className="w-4 h-4 text-[#159C98] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <a
+                  href={`mailto:${settings.appointmentEmail}`}
+                  className="block hover:text-white transition-colors break-all"
+                >
+                  {settings.appointmentEmail}
+                </a>
+                {settings.secondaryEmailVerified && settings.secondaryEmail && (
+                  <a
+                    href={`mailto:${settings.secondaryEmail}`}
+                    className="block hover:text-white transition-colors break-all"
+                  >
+                    {settings.secondaryEmail}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#E8F6F4]/70">
+          <p>© {new Date().getFullYear()} {copy.footer.rights}</p>
+          <p className="tabular-nums">
+            {settings.hoursConfirmed
+              ? tText(settings.confirmedHours, lang)
+              : tText(settings.unconfirmedHoursMessage, lang)}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
