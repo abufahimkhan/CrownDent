@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Facebook, Mail, MapPin, Phone } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext.tsx';
 import { UI_COPY, tText } from '../i18n/uiCopy.ts';
 import { CrownDentMark } from './ClinicArtwork.tsx';
@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
           {/* Brand summary */}
           <div className="space-y-4">
             <a href="/" onClick={(event) => { event.preventDefault(); navigate('/'); }} className="inline-flex items-center gap-2.5 text-white font-display font-bold text-lg" aria-label="CrownDent Dental Care home">
-              {settings.clinicLogoUrl ? <img src={settings.clinicLogoUrl} alt="CrownDent Dental Care" className="h-14 w-auto max-w-full object-contain" /> : <><CrownDentMark className="w-7 h-7" /><span>{tText(settings.brandName, lang)}</span></>}
+              {settings.clinicLogoUrl ? <span className="bg-white rounded-xl p-2 inline-flex"><img src={settings.clinicLogoUrl} alt="CrownDent Dental Care" className="w-[250px] h-auto max-w-full object-contain" /></span> : <><CrownDentMark className="w-7 h-7" /><span>{tText(settings.brandName, lang)}</span></>}
             </a>
             <p className="text-sm text-[#E8F6F4]/80 leading-relaxed">
               {tText(settings.tagline, lang)}. {copy.topBar.locationShort}.
@@ -132,6 +132,12 @@ export const Footer: React.FC = () => {
                 )}
               </div>
             </div>
+            {settings.facebookUrl && (
+              <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 rounded-lg border border-white/20 px-3 py-2 text-white hover:bg-white/10 transition-colors">
+                <Facebook className="h-4 w-4 text-[#70e5d8]" />
+                {lang === 'bn' ? 'ফেসবুকে ক্রাউনডেন্ট' : 'Follow CrownDent on Facebook'}
+              </a>
+            )}
           </div>
         </div>
 

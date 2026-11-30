@@ -161,7 +161,7 @@ export const DoctorPortrait: React.FC<{
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
-        className={`${className} rounded-xl object-contain border border-slate-200 bg-[#E8F6F4] shrink-0`}
+        className={`${className} rounded-2xl object-cover object-center border border-[#159C98]/20 bg-[#E8F6F4] shrink-0`}
       />
     );
   }

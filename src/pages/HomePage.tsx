@@ -12,7 +12,8 @@ import {
 import { useClinic } from '../context/ClinicContext.tsx';
 import { UI_COPY, tText } from '../i18n/uiCopy.ts';
 import { useScrollReveal } from '../hooks/useScrollReveal.ts';
-import { DoctorPortrait, HeroClinicIllustration } from '../components/ClinicArtwork.tsx';
+import { HeroDentalPhoto } from '../components/HeroDentalPhoto.tsx';
+import { DoctorCard } from '../components/DoctorCard.tsx';
 import { AnimatedClinicGallery } from '../components/AnimatedClinicGallery.tsx';
 import { ClinicMap } from '../components/ClinicMap.tsx';
 
@@ -20,13 +21,14 @@ const SOFT_CARD_THEMES = [
   'bg-[#E8F6F4] border-[#159C98]/25 hover:bg-[#DFF3F0] hover:border-[#159C98]/55',
   'bg-[#EAF4FB] border-[#0284C7]/20 hover:bg-[#E0EFFA] hover:border-[#0284C7]/45',
   'bg-[#ECFDF5] border-[#0D9488]/20 hover:bg-[#E2FAEE] hover:border-[#0D9488]/50',
-  'bg-[#EEF3F7] border-[#103B4A]/20 hover:bg-[#E5ECF2] hover:border-[#103B4A]/45',
+  'bg-[#FFF3E8] border-[#E7AA69]/25 hover:bg-[#FFEAD5] hover:border-[#E7AA69]/55',
 ];
 
 export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }) => {
   const { lang, navigate, data } = useClinic();
   const copy = UI_COPY[lang];
   const { settings, treatments, doctors, gallery, testimonials, faqs, blogPosts } = data;
+  const clinicPhotos = gallery.filter((item) => item.category.en === 'Our Clinic');
   const [openFaqId, setOpenFaqId] = useState<string | null>(faqs[0]?.id || null);
 
   const highlightsReveal = useScrollReveal();
@@ -47,8 +49,12 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
   return (
     <div className={lang === 'bn' ? 'lang-bn' : ''}>
       {/* 3. Hero Section (Colorful radial wash + CSS entrance animation) */}
-      <section className="cd-colorful-hero-bg border-b border-slate-200 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20">
+      <section className="cd-colorful-hero-bg relative border-b border-[#cbe9e8] overflow-hidden isolate">
+        <div className="cd-hero-orb cd-hero-orb-one" aria-hidden="true" />
+        <div className="cd-hero-orb cd-hero-orb-two" aria-hidden="true" />
+        <svg className="cd-hero-tooth cd-hero-tooth-one" viewBox="0 0 64 70" fill="none" aria-hidden="true"><path d="M14 7C5 11 6 26 12 37c4 8 4 21 9 24 5 5 6-11 11-16 5 5 6 19 11 16 5-3 5-16 9-24 6-11 7-26-2-30-9-5-13 2-18 2S23 2 14 7Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/></svg>
+        <svg className="cd-hero-tooth cd-hero-tooth-two" viewBox="0 0 64 70" fill="none" aria-hidden="true"><path d="M14 7C5 11 6 26 12 37c4 8 4 21 9 24 5 5 6-11 11-16 5 5 6 19 11 16 5-3 5-16 9-24 6-11 7-26-2-30-9-5-13 2-18 2S23 2 14 7Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/></svg>
+        <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-center space-y-6 cd-animate-hero">
               <p className="text-xs sm:text-sm font-semibold text-[#159C98] tracking-normal">
@@ -92,7 +98,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
             </div>
 
             <div className="lg:col-span-5 cd-animate-hero-delay">
-              <HeroClinicIllustration
+              <HeroDentalPhoto
                 addressLabel={tText(settings.address, lang)}
                 hoursLabel={hoursText}
               />
@@ -272,7 +278,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
       {/* 8. Meet Our Dental Professionals */}
       <section
         ref={doctorsReveal.ref}
-        className="bg-white py-16 md:py-20 border-b border-slate-200"
+        className="bg-gradient-to-b from-[#f0fbff] via-white to-[#f2fbf8] py-16 md:py-20 border-b border-[#c9e9e4]"
       >
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div
@@ -299,52 +305,17 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
             {doctors.map((doc, idx) => (
-              <article
+              <DoctorCard
                 key={doc.slug}
-                className={`group rounded-xl border border-slate-200 bg-gradient-to-br from-white to-[#F8FAFC] p-6 flex flex-col justify-between gap-5 cd-card-interactive cd-reveal cd-stagger-${
-                  (idx % 4) + 1
-                } ${doctorsReveal.visible ? 'is-visible' : ''}`}
-              >
-                <div className="space-y-4">
-                  <DoctorPortrait name={tText(doc.name, lang)} photoUrl={doc.photoUrl} className="w-full aspect-[4/5]" />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-display font-semibold text-lg text-[#103B4A]">
-                      {tText(doc.name, lang)}
-                    </h3>
-                    <p className="text-sm font-semibold text-[#159C98] mt-0.5">
-                      {doc.qualifications}
-                    </p>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {tText(doc.designation, lang)}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {tText(doc.scheduleSummary, lang)}
-                </p>
-
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      navigate('/book-appointment', { doctorSlug: doc.slug })
-                    }
-                    className="px-4 py-2 rounded-lg bg-[#103B4A] text-white text-xs font-semibold hover:bg-[#159C98] transition-colors"
-                  >
-                    {copy.sections.requestWithDoctor}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/doctors/${doc.slug}`)}
-                    className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-[#103B4A] hover:bg-slate-50 transition-colors"
-                  >
-                    {copy.sections.viewProfile}
-                  </button>
-                </div>
-              </article>
+                doctor={doc}
+                lang={lang}
+                index={idx}
+                onBook={() => navigate('/book-appointment', { doctorSlug: doc.slug })}
+                onProfile={() => navigate(`/doctors/${doc.slug}`)}
+                className={`cd-reveal cd-stagger-${(idx % 4) + 1} ${doctorsReveal.visible ? 'is-visible' : ''}`}
+              />
             ))}
           </div>
         </div>
@@ -353,7 +324,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
       {/* 9. Clinic Facilities & 10. Animated Clinic Gallery */}
       <section
         ref={facilitiesReveal.ref}
-        className="bg-gradient-to-b from-[#F8FAFC] via-[#E8F6F4]/45 to-[#F8FAFC] py-16 md:py-20 border-b border-slate-200"
+        className="bg-gradient-to-b from-[#f0fbf8] via-[#eaf7ff] to-[#fff8ef] py-16 md:py-20 border-b border-[#d1e8ef]"
       >
         <div className="max-w-6xl mx-auto px-4 md:px-6 space-y-14">
           <div
@@ -403,7 +374,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
           </div>
 
           {/* 10. Animated Clinic Gallery Spotlight + Grid */}
-          {gallery.length > 0 && <div
+          {clinicPhotos.length > 0 && <div
             className={`cd-reveal cd-stagger-2 ${facilitiesReveal.visible ? 'is-visible' : ''}`}
           >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -424,7 +395,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
               </button>
             </div>
 
-            <AnimatedClinicGallery items={gallery} lang={lang} showFilterAndMarquee={false} />
+              <AnimatedClinicGallery items={clinicPhotos} lang={lang} showFilterAndMarquee={false} />
           </div>}
         </div>
       </section>

@@ -197,10 +197,25 @@
 
 .cd-colorful-hero-bg {
   background:
-    radial-gradient(circle at 8% 15%, rgba(21, 156, 152, 0.14), transparent 42%),
-    radial-gradient(circle at 92% 85%, rgba(14, 165, 233, 0.12), transparent 45%),
-    radial-gradient(circle at 60% 10%, rgba(16, 185, 129, 0.1), transparent 36%),
-    #ffffff;
+    radial-gradient(circle at 10% 20%, rgba(86, 220, 207, 0.25), transparent 42%),
+    radial-gradient(circle at 90% 80%, rgba(95, 177, 244, 0.28), transparent 45%),
+    linear-gradient(120deg, #f3fffc, #f7fbff 48%, #ebf9fb);
+  background-size: 135% 135%;
+  animation: cdGradientWave 20s ease-in-out infinite;
+}
+
+.cd-hero-orb, .cd-hero-tooth { position: absolute; pointer-events: none; z-index: 0; }
+.cd-hero-orb { border-radius: 50%; filter: blur(1px); animation: cdFloat 8s ease-in-out infinite; }
+.cd-hero-orb-one { width: 16rem; height: 16rem; left: -5rem; top: -5rem; background: radial-gradient(circle at 30% 30%, rgba(123, 232, 213, .38), rgba(123, 232, 213, 0)); }
+.cd-hero-orb-two { width: 23rem; height: 23rem; right: -8rem; bottom: -9rem; background: radial-gradient(circle at 40% 40%, rgba(128, 191, 255, .34), rgba(128, 191, 255, 0)); animation: cdFloatReverse 11s ease-in-out infinite; }
+.cd-hero-tooth { width: 70px; height: 78px; color: rgba(17, 153, 156, .14); animation: cdFloat 7s ease-in-out infinite; }
+.cd-hero-tooth-one { left: 3%; bottom: 10%; transform: rotate(-20deg); }
+.cd-hero-tooth-two { right: 4%; top: 8%; width: 48px; height: 54px; color: rgba(12, 123, 190, .16); animation-delay: -3s; }
+.cd-hero-photo img { transition: transform 1.2s ease; }
+.cd-hero-photo:hover img { transform: scale(1.045); }
+@media (max-width: 639px) {
+  .cd-hero-tooth-one { left: auto; right: 4%; top: 5%; }
+  .cd-hero-tooth-two { display: none; }
 }
 
 .cd-marquee-track {

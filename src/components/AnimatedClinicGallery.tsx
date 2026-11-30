@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import type { GalleryItem, Language } from '../types/clinic.ts';
 import { tText } from '../i18n/uiCopy.ts';
 import { GalleryVisualCard } from './ClinicArtwork.tsx';
@@ -18,10 +18,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
-  const touchStartX = useRef<number | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
 
   const categories = useMemo(() => {
     const map: Record<string, string> = {};
@@ -40,40 +36,12 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
   const activeItem = filtered[safeIndex] || items[0];
 
   useEffect(() => {
-    if (!lightboxOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setLightboxOpen(false);
-      if (event.key === 'ArrowLeft') setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
-      if (event.key === 'ArrowRight') setActiveIndex((prev) => (prev + 1) % filtered.length);
-      if (event.key === 'Tab') {
-        const buttons = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button');
-        if (!buttons?.length) return;
-        if (event.shiftKey && document.activeElement === buttons[0]) {
-          event.preventDefault();
-          buttons[buttons.length - 1].focus();
-        } else if (!event.shiftKey && document.activeElement === buttons[buttons.length - 1]) {
-          event.preventDefault();
-          buttons[0].focus();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [lightboxOpen, filtered.length]);
-
-  useEffect(() => {
-    if (!isPlaying || lightboxOpen || filtered.length <= 1) return;
+    if (!isPlaying || filtered.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % filtered.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [isPlaying, lightboxOpen, filtered.length]);
+  }, [isPlaying, filtered.length]);
 
   if (!activeItem) {
     return null;
@@ -91,76 +59,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
 
   return (
     <div className="space-y-8">
-      {/* Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          ref={dialogRef}
-          className="fixed inset-0 z-50 bg-[#0B2A35]/90 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={tText(activeItem.title, lang)}
-          onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
-          onTouchEnd={(event) => {
-            if (touchStartX.current === null) return;
-            const delta = event.changedTouches[0]?.clientX - touchStartX.current;
-            touchStartX.current = null;
-            if (Math.abs(delta) < 50) return;
-            setActiveIndex((prev) => (prev + (delta < 0 ? 1 : filtered.length - 1)) % filtered.length);
-          }}
-        >
-          <div className="max-w-4xl w-full bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-2xl cd-slide-fade">
-            <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-              <div>
-                <span className="text-xs font-medium text-[#159C98]">
-                  {tText(activeItem.category, lang)}
-                </span>
-                <h3 className="font-display font-semibold text-base text-[#103B4A]">
-                  {tText(activeItem.title, lang)}
-                </h3>
-              </div>
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => setLightboxOpen(false)}
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-[#103B4A]"
-                aria-label="Close expanded view"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-4 bg-[#F8FAFC]">
-              <GalleryVisualCard
-                imageUrl={activeItem.imageUrl}
-                altText={tText(activeItem.altText, lang)}
-                category={tText(activeItem.category, lang)}
-                index={safeIndex}
-              />
-            </div>
-            <div className="px-5 py-4 flex items-center justify-between gap-4 text-sm text-slate-600">
-              <p>{tText(activeItem.caption, lang)}</p>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  className="p-2 rounded-lg border border-slate-300 hover:bg-slate-50"
-                  aria-label="Previous image"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  className="p-2 rounded-lg border border-slate-300 hover:bg-slate-50"
-                  aria-label="Next image"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Category filter bar */}
       {showFilterAndMarquee && categories.length > 1 && (
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -229,14 +127,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
                 index={safeIndex}
                 animated
               />
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(true)}
-                className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 text-[#103B4A] text-xs font-semibold border border-slate-200 shadow-xs hover:bg-[#103B4A] hover:text-white transition-colors"
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-                {lang === 'bn' ? 'বড় করে দেখুন' : 'Expand'}
-              </button>
             </div>
           </div>
 

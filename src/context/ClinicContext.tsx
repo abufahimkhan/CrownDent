@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { INITIAL_CLINIC_DATA } from '../data/initialClinicData.ts';
-import type { Language, PublicClinicPayload } from '../types/clinic.ts';
+import type { GalleryItem, Language, PublicClinicPayload } from '../types/clinic.ts';
 import { apiFetch } from '../utils/apiFetch.ts';
 
 interface BookingPrefill {
@@ -37,6 +37,20 @@ const DEFAULT_PUBLIC: PublicClinicPayload = {
   blockedDates: INITIAL_CLINIC_DATA.blockedDates,
 };
 
+const suppliedGallery = DEFAULT_PUBLIC.gallery;
+const suppliedGalleryIds = new Set(suppliedGallery.map((item) => item.id));
+
+// Older saved clinic data can still contain former doctor portraits and draft artwork.
+// Lead with the supplied photographs while retaining any later staff uploads.
+const currentGallery = (items: GalleryItem[]): GalleryItem[] => [
+  ...suppliedGallery,
+  ...items.filter((item) =>
+    item.status === 'published' &&
+    !suppliedGalleryIds.has(item.id) &&
+    (item.imageUrl.startsWith('/uploads/') || item.imageUrl.startsWith('/assets/clinic/gallery/')),
+  ),
+];
+
 const ClinicContext = createContext<ClinicContextValue | null>(null);
 
 export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -51,7 +65,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const res = await apiFetch('/api/clinic-data');
       if (res.ok) {
         const json = (await res.json()) as PublicClinicPayload;
-        setData(json);
+        setData({ ...json, gallery: currentGallery(json.gallery || []) });
       }
     } catch {
       // Fall back gracefully to initial static payload
@@ -112,7 +126,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const doc = data.doctors.find((d) => d.slug === slug);
       if (doc) {
         title = `${doc.name.en} (${doc.qualifications}) | CrownDent Dental Care`;
-        description = `Consult ${doc.name.en} (${doc.qualifications}) at CrownDent Dental Care, 63/C Asad Avenue, Mohammadpur, Dhaka.`;
+        description = `${doc.name.en} (${doc.qualifications}) is featured in CrownDent's dental team. Contact the clinic to confirm current appointment availability.`;
       }
     } else if (route.startsWith('/blog/')) {
       const slug = route.replace('/blog/', '').split('/')[0];

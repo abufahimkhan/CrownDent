@@ -65,7 +65,7 @@ export async function sendAppointmentEmail(appointment: AppointmentRequest): Pro
     socket.write([
       `From: CrownDent Dental Care <${from}>`,
       'To: admin@crowndentdental.com',
-      'Subject: New Appointment Request - CrownDent Dental Care',
+      'Subject: =?UTF-8?B?' + Buffer.from('New Appointment Request — CrownDent Dental Care').toString('base64') + '?=',
       'MIME-Version: 1.0',
       'Content-Type: text/plain; charset=UTF-8',
       'Content-Transfer-Encoding: base64',

@@ -16,6 +16,7 @@ import {
   validateAndNormalizeBdPhone,
 } from './src/utils/bdPhone.ts';
 import { sendAppointmentEmail } from './src/utils/smtp.ts';
+import { TIME_SLOTS } from './src/utils/bookingSlots.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -29,14 +30,6 @@ const VALID_APPOINTMENT_STATUSES: AppointmentStatus[] = [
   'Rescheduled',
   'Completed',
   'Cancelled',
-];
-
-const VALID_TIME_SLOTS = [
-  '10:00 AM - 12:00 PM',
-  '12:00 PM - 02:00 PM',
-  '04:00 PM - 06:00 PM',
-  '06:00 PM - 08:00 PM',
-  '08:00 PM - 10:00 PM',
 ];
 
 // Simple in-memory sliding-window rate limiter
@@ -386,7 +379,7 @@ ${allUrls
       return;
     }
 
-    if (!VALID_TIME_SLOTS.includes(preferredTime)) {
+    if (!(TIME_SLOTS as readonly string[]).includes(preferredTime)) {
       res.status(400).json({ error: 'Please select a valid preferred time slot.' });
       return;
     }
@@ -548,7 +541,7 @@ ${allUrls
     if (typeof body.preferredDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.preferredDate)) {
       appt.preferredDate = body.preferredDate;
     }
-    if (typeof body.preferredTime === 'string' && VALID_TIME_SLOTS.includes(body.preferredTime)) {
+    if (typeof body.preferredTime === 'string' && (TIME_SLOTS as readonly string[]).includes(body.preferredTime)) {
       appt.preferredTime = body.preferredTime;
     }
     appt.updatedAt = new Date().toISOString();

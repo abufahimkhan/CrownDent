@@ -33,10 +33,10 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
       "en": "Friday: Closed",
       "bn": "শুক্রবার: বন্ধ"
     },
-    "hoursConfirmed": false,
+    "hoursConfirmed": true,
     "confirmedHours": {
-      "en": "Saturday – Thursday: 5:00 PM – 10:00 PM (Subject to clinic confirmation)",
-      "bn": "শনিবার – বৃহস্পতিবার: বিকাল ৫:০০ – রাত ১০:০০ (ক্লিনিক অনুমোদন সাপেক্ষে)"
+      "en": "Saturday–Thursday: 10:00 AM–2:00 PM and 5:00 PM–10:00 PM. Friday closed.",
+      "bn": "শনিবার–বৃহস্পতিবার: সকাল ১০টা–দুপুর ২টা এবং বিকাল ৫টা–রাত ১০টা। শুক্রবার বন্ধ।"
     },
     "unconfirmedHoursMessage": {
       "en": "Please call to confirm visiting hours.",
@@ -86,9 +86,9 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
     "whatsappVerified": true,
     "googlePlaceId": "ChIJF-WOtDS_VTcRn1YIjxCbmYg",
     "googleMapsShareUrl": "https://share.google/Q82Hs5v4eoLdLXbua",
-    "facebookUrl": "https://www.facebook.com/CrownDent-Dental-Clinic-996317167131582/",
+    "facebookUrl": "https://www.facebook.com/CrowndentDentalCare/",
     "legacyUrl": "https://crowndent.wixsite.com/dental",
-    "clinicLogoUrl": ""
+    "clinicLogoUrl": "/assets/clinic/crowndent-logo.png"
   },
   "treatments": [
     {
@@ -1338,8 +1338,8 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
       },
       "bmdcNumber": "Awaiting clinic confirmation",
       "biography": {
-        "en": "Listed on the original CrownDent Dental Care clinical roster. Full biography, current designation, BMDC registration number and verified consultation hours are pending final clinic confirmation.",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ারের পূর্ববর্তী চিকিৎসক তালিকায় অন্তর্ভুক্ত। পূর্ণাঙ্গ জীবনবৃত্তান্ত, পদবি, বিএমডিসি নিবন্ধন নম্বর এবং নির্ধারিত সময়সূচি ক্লিনিকের চূড়ান্ত অনুমোদনের অপেক্ষায় রয়েছে।"
+        "en": "Dr. Tareq Alam is listed on CrownDent’s original dental team. His listed qualifications are BDS, PGT and MPH. The clinic photographs show him providing dental care at CrownDent.",
+        "bn": "ডা. তারেক আলম ক্রাউনডেন্টের মূল ডেন্টাল টিমে তালিকাভুক্ত। তাঁর প্রকাশিত যোগ্যতা BDS, PGT ও MPH।"
       },
       "clinicalInterests": {
         "en": [
@@ -1363,7 +1363,7 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
         "Wednesday",
         "Thursday"
       ],
-      "photoUrl": "",
+      "photoUrl": "/assets/clinic/dr-tareq-alam.avif",
       "isFemale": false,
       "status": "published",
       "order": 1
@@ -1381,8 +1381,8 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
       },
       "bmdcNumber": "Awaiting clinic confirmation",
       "biography": {
-        "en": "Listed on the original CrownDent Dental Care clinical roster. Full biography, current designation, BMDC registration number and verified consultation hours are pending final clinic confirmation.",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ারের পূর্ববর্তী চিকিৎসক তালিকায় অন্তর্ভুক্ত। পূর্ণাঙ্গ জীবনবৃত্তান্ত, পদবি, বিএমডিসি নিবন্ধন নম্বর এবং সময়সূচি ক্লিনিকের চূড়ান্ত অনুমোদনের অপেক্ষায় রয়েছে।"
+        "en": "Dr. Ishrukh Sabin is listed on CrownDent’s original dental team with BDS and MPH qualifications. Her clinical photograph is featured in the CrownDent gallery.",
+        "bn": "ডা. ইশরুখ সাবিন ক্রাউনডেন্টের মূল ডেন্টাল টিমে তালিকাভুক্ত। তাঁর প্রকাশিত যোগ্যতা BDS ও MPH।"
       },
       "clinicalInterests": {
         "en": [
@@ -1406,7 +1406,7 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
         "Wednesday",
         "Thursday"
       ],
-      "photoUrl": "",
+      "photoUrl": "/assets/clinic/dr-ishrukh-sabin.jpeg",
       "isFemale": true,
       "status": "published",
       "order": 2
@@ -1424,8 +1424,8 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
       },
       "bmdcNumber": "Awaiting clinic confirmation",
       "biography": {
-        "en": "Listed on the original CrownDent Dental Care clinical roster. Full biography, current designation, BMDC registration number and verified consultation hours are pending final clinic confirmation.",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ারের পূর্ববর্তী চিকিৎসক তালিকায় অন্তর্ভুক্ত। পূর্ণাঙ্গ জীবনবৃত্তান্ত, পদবি, বিএমডিসি নিবন্ধন নম্বর এবং সময়সূচি ক্লিনিকের চূড়ান্ত অনুমোদনের অপেক্ষায় রয়েছে।"
+        "en": "Dr. Shahriar Karim is listed on CrownDent’s original dental team with BDS and MPH qualifications.",
+        "bn": "ডা. শাহরিয়ার করিম ক্রাউনডেন্টের মূল ডেন্টাল টিমে তালিকাভুক্ত। তাঁর প্রকাশিত যোগ্যতা BDS ও MPH।"
       },
       "clinicalInterests": {
         "en": [
@@ -1449,7 +1449,7 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
         "Wednesday",
         "Thursday"
       ],
-      "photoUrl": "",
+      "photoUrl": "/assets/clinic/dr-shahriar-karim.avif",
       "isFemale": false,
       "status": "published",
       "order": 3
@@ -1467,8 +1467,8 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
       },
       "bmdcNumber": "Awaiting clinic confirmation",
       "biography": {
-        "en": "Listed on the original CrownDent Dental Care clinical roster with published training in orthodontic mini implants. Full biography, current designation, BMDC registration number and verified consultation hours are pending final clinic confirmation.",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ারের পূর্ববর্তী চিকিৎসক তালিকায় অন্তর্ভুক্ত। পূর্ণাঙ্গ জীবনবৃত্তান্ত, পদবি, বিএমডিসি নিবন্ধন নম্বর এবং সময়সূচি ক্লিনিকের চূড়ান্ত অনুমোদনের অপেক্ষায় রয়েছে।"
+        "en": "Dr. Rishad Manzoor is listed on CrownDent’s original dental team. His listed qualifications are BDS and CPR, with higher training in orthodontic mini implants.",
+        "bn": "ডা. রিশাদ মনজুর ক্রাউনডেন্টের মূল ডেন্টাল টিমে তালিকাভুক্ত। তাঁর প্রকাশিত যোগ্যতা BDS ও CPR; অর্থোডন্টিক মিনি ইমপ্ল্যান্টে উচ্চতর প্রশিক্ষণ রয়েছে।"
       },
       "clinicalInterests": {
         "en": [
@@ -1492,7 +1492,7 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
         "Wednesday",
         "Thursday"
       ],
-      "photoUrl": "",
+      "photoUrl": "/assets/clinic/dr-rishad-manzoor.jpg",
       "isFemale": false,
       "status": "published",
       "order": 4
@@ -1578,92 +1578,378 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
   ],
   "gallery": [
     {
-      "id": "g-reception",
+      "id": "clinic-photo-modern-treatment-room",
       "title": {
-        "en": "Reception & Patient Waiting Area",
-        "bn": "রিসেপশন ও রোগী অপেক্ষা কক্ষ"
+        "en": "Our treatment suites",
+        "bn": "Treatment suites"
       },
       "caption": {
-        "en": "Slot reserved for verified photograph of the 4th-floor reception lounge at 63/C Asad Avenue.",
-        "bn": "৬৩/সি আসাদ এভিনিউয়ের ৪র্থ তলার রিসেপশন কক্ষের অনুমোদিত ছবির জন্য নির্ধারিত স্থান।"
+        "en": "A look across the dental treatment rooms at CrownDent.",
+        "bn": "View of the CrownDent treatment area"
       },
       "category": {
-        "en": "Clinic Interior",
-        "bn": "ক্লিনিক অভ্যন্তর"
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
       },
-      "imageUrl": "",
+      "imageUrl": "/assets/clinic/gallery/modern-treatment-room.webp",
       "altText": {
-        "en": "CrownDent Dental Care reception lounge awaiting clinic-supplied photograph",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ার রিসেপশন লাউঞ্জ"
+        "en": "View of the CrownDent treatment area",
+        "bn": "View of the CrownDent treatment area"
       },
-      "consentVerified": false,
-      "status": "draft"
+      "consentVerified": true,
+      "status": "published"
     },
     {
-      "id": "g-operatory",
+      "id": "clinic-photo-clinic-suite",
       "title": {
-        "en": "Dental Treatment Suite",
-        "bn": "ডেন্টাল চিকিৎসা কক্ষ"
+        "en": "Inside the clinic",
+        "bn": "Inside our clinic"
       },
       "caption": {
-        "en": "Slot reserved for verified clinic operatory photograph showing dental chair and instruments.",
-        "bn": "আধুনিক ডেন্টাল চেয়ার ও যন্ত্রপাতিসহ চিকিৎসা কক্ষের অনুমোদিত ছবির স্থান।"
+        "en": "A dental chair and equipment in one of our treatment rooms.",
+        "bn": "CrownDent dental treatment suite"
       },
       "category": {
-        "en": "Clinical Suite",
-        "bn": "চিকিৎসা কক্ষ"
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
       },
-      "imageUrl": "",
+      "imageUrl": "/assets/clinic/gallery/clinic-suite.webp",
       "altText": {
-        "en": "CrownDent Dental Care treatment suite awaiting clinic-supplied photograph",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ার চিকিৎসা কক্ষ"
+        "en": "CrownDent dental treatment suite",
+        "bn": "CrownDent dental treatment suite"
       },
-      "consentVerified": false,
-      "status": "draft"
+      "consentVerified": true,
+      "status": "published"
     },
     {
-      "id": "g-sterilization",
+      "id": "clinic-photo-dental-chair",
       "title": {
-        "en": "Instrument Hygiene & Preparation Area",
-        "bn": "যন্ত্রপাতি জীবাণুমুক্তকরণ এলাকা"
+        "en": "Dental treatment room",
+        "bn": "Dental chair"
       },
       "caption": {
-        "en": "Slot reserved for verified photograph of the clinic instrument sterilization and hygiene workflow.",
-        "bn": "ক্লিনিকের যন্ত্রপাতি জীবাণুমুক্তকরণ ও স্বাস্থ্যবিধি ব্যবস্থার অনুমোদিত ছবির স্থান।"
+        "en": "The dental chair and equipment in a CrownDent treatment room.",
+        "bn": "Dental chair in a CrownDent treatment room"
       },
       "category": {
-        "en": "Hygiene & Safety",
-        "bn": "স্বাস্থ্যবিধি ও সুরক্ষা"
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
       },
-      "imageUrl": "",
+      "imageUrl": "/assets/clinic/gallery/dental-chair.webp",
       "altText": {
-        "en": "CrownDent Dental Care sterilization area awaiting clinic-supplied photograph",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ার জীবাণুমুক্তকরণ এলাকা"
+        "en": "Dental chair in a CrownDent treatment room",
+        "bn": "Dental chair in a CrownDent treatment room"
       },
-      "consentVerified": false,
-      "status": "draft"
+      "consentVerified": true,
+      "status": "published"
     },
     {
-      "id": "g-xray",
+      "id": "clinic-photo-operatory",
       "title": {
-        "en": "Diagnostic Dental Imaging Area",
-        "bn": "ডেন্টাল এক্স-রে ও রোগ নির্ণয় কক্ষ"
+        "en": "Treatment space",
+        "bn": "Treatment room"
       },
       "caption": {
-        "en": "Slot reserved for verified on-site dental X-ray equipment photograph once equipment availability is confirmed.",
-        "bn": "ক্লিনিকে অন-সাইট ডেন্টাল এক্স-রে সুবিধার অনুমোদিত ছবির স্থান।"
+        "en": "A closer look at one of our clinical spaces.",
+        "bn": "CrownDent dental treatment room"
       },
       "category": {
-        "en": "Diagnostics",
-        "bn": "রোগ নির্ণয়"
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
       },
-      "imageUrl": "",
+      "imageUrl": "/assets/clinic/gallery/operatory.webp",
       "altText": {
-        "en": "CrownDent Dental Care diagnostic X-ray area awaiting clinic-supplied photograph",
-        "bn": "ক্রাউনডেন্ট ডেন্টাল কেয়ার ডায়াগনস্টিক এক্স-রে এলাকা"
+        "en": "CrownDent dental treatment room",
+        "bn": "CrownDent dental treatment room"
       },
-      "consentVerified": false,
-      "status": "draft"
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-consultation-room",
+      "title": {
+        "en": "Consultation area",
+        "bn": "Consultation room"
+      },
+      "caption": {
+        "en": "A private room for dental consultations and care.",
+        "bn": "CrownDent consultation area"
+      },
+      "category": {
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
+      },
+      "imageUrl": "/assets/clinic/gallery/consultation-room.webp",
+      "altText": {
+        "en": "CrownDent consultation area",
+        "bn": "CrownDent consultation area"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-waiting-area",
+      "title": {
+        "en": "Patient waiting area",
+        "bn": "Waiting area"
+      },
+      "caption": {
+        "en": "A place to sit before your appointment.",
+        "bn": "CrownDent patient waiting room"
+      },
+      "category": {
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
+      },
+      "imageUrl": "/assets/clinic/gallery/waiting-area.webp",
+      "altText": {
+        "en": "CrownDent patient waiting room",
+        "bn": "CrownDent patient waiting room"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-reception",
+      "title": {
+        "en": "Clinic reception",
+        "bn": "Reception"
+      },
+      "caption": {
+        "en": "The reception desk where patients are welcomed.",
+        "bn": "CrownDent clinic reception"
+      },
+      "category": {
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
+      },
+      "imageUrl": "/assets/clinic/gallery/reception.webp",
+      "altText": {
+        "en": "CrownDent clinic reception",
+        "bn": "CrownDent clinic reception"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-crowndent-sign",
+      "title": {
+        "en": "CrownDent entrance",
+        "bn": "Welcome to CrownDent"
+      },
+      "caption": {
+        "en": "The CrownDent Dental Care sign at the clinic.",
+        "bn": "Illuminated CrownDent Dental Care sign"
+      },
+      "category": {
+        "en": "Our Clinic",
+        "bn": "Our Clinic"
+      },
+      "imageUrl": "/assets/clinic/gallery/crowndent-sign.webp",
+      "altText": {
+        "en": "Illuminated CrownDent Dental Care sign",
+        "bn": "Illuminated CrownDent Dental Care sign"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-treatment-blue-scrubs",
+      "title": {
+        "en": "Dental care in progress",
+        "bn": "Dental care in progress"
+      },
+      "caption": {
+        "en": "Dentist caring for a patient in the clinic",
+        "bn": "Dentist caring for a patient in the clinic"
+      },
+      "category": {
+        "en": "Patient Care",
+        "bn": "Patient Care"
+      },
+      "imageUrl": "/assets/clinic/gallery/treatment-blue-scrubs.webp",
+      "altText": {
+        "en": "Dentist caring for a patient in the clinic",
+        "bn": "Dentist caring for a patient in the clinic"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-tareq-patient",
+      "title": {
+        "en": "Care at CrownDent",
+        "bn": "Care at CrownDent"
+      },
+      "caption": {
+        "en": "Patient visit with Dr. Tareq Alam",
+        "bn": "Patient visit with Dr. Tareq Alam"
+      },
+      "category": {
+        "en": "Patient Care",
+        "bn": "Patient Care"
+      },
+      "imageUrl": "/assets/clinic/gallery/tareq-patient.webp",
+      "altText": {
+        "en": "Patient visit with Dr. Tareq Alam",
+        "bn": "Patient visit with Dr. Tareq Alam"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-tareq-treatment",
+      "title": {
+        "en": "Treatment in progress",
+        "bn": "Treatment in progress"
+      },
+      "caption": {
+        "en": "Dr. Tareq Alam providing dental care",
+        "bn": "Dr. Tareq Alam providing dental care"
+      },
+      "category": {
+        "en": "Patient Care",
+        "bn": "Patient Care"
+      },
+      "imageUrl": "/assets/clinic/gallery/tareq-treatment.webp",
+      "altText": {
+        "en": "Dr. Tareq Alam providing dental care",
+        "bn": "Dr. Tareq Alam providing dental care"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-tareq-clinical-care",
+      "title": {
+        "en": "Focused dental care",
+        "bn": "Focused dental care"
+      },
+      "caption": {
+        "en": "Dr. Tareq Alam at work with a patient",
+        "bn": "Dr. Tareq Alam at work with a patient"
+      },
+      "category": {
+        "en": "Patient Care",
+        "bn": "Patient Care"
+      },
+      "imageUrl": "/assets/clinic/gallery/tareq-clinical-care.webp",
+      "altText": {
+        "en": "Dr. Tareq Alam at work with a patient",
+        "bn": "Dr. Tareq Alam at work with a patient"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-treatment-clinic",
+      "title": {
+        "en": "Care in our treatment suite",
+        "bn": "Care in our treatment suite"
+      },
+      "caption": {
+        "en": "Dental treatment underway at CrownDent",
+        "bn": "Dental treatment underway at CrownDent"
+      },
+      "category": {
+        "en": "Patient Care",
+        "bn": "Patient Care"
+      },
+      "imageUrl": "/assets/clinic/gallery/treatment-clinic.webp",
+      "altText": {
+        "en": "Dental treatment underway at CrownDent",
+        "bn": "Dental treatment underway at CrownDent"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-doctor-patient-care",
+      "title": {
+        "en": "Personal dental care",
+        "bn": "Personal dental care"
+      },
+      "caption": {
+        "en": "Dentist caring for a patient",
+        "bn": "Dentist caring for a patient"
+      },
+      "category": {
+        "en": "Patient Care",
+        "bn": "Patient Care"
+      },
+      "imageUrl": "/assets/clinic/gallery/doctor-patient-care.webp",
+      "altText": {
+        "en": "Dentist caring for a patient",
+        "bn": "Dentist caring for a patient"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-team-clinic",
+      "title": {
+        "en": "People behind CrownDent",
+        "bn": "People behind CrownDent"
+      },
+      "caption": {
+        "en": "CrownDent team group photo",
+        "bn": "CrownDent team group photo"
+      },
+      "category": {
+        "en": "Our Team",
+        "bn": "Our Team"
+      },
+      "imageUrl": "/assets/clinic/gallery/team-clinic.webp",
+      "altText": {
+        "en": "CrownDent team group photo",
+        "bn": "CrownDent team group photo"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-team-group",
+      "title": {
+        "en": "CrownDent team",
+        "bn": "CrownDent team"
+      },
+      "caption": {
+        "en": "Team and visitor at the CrownDent clinic",
+        "bn": "Team and visitor at the CrownDent clinic"
+      },
+      "category": {
+        "en": "Our Team",
+        "bn": "Our Team"
+      },
+      "imageUrl": "/assets/clinic/gallery/team-group.webp",
+      "altText": {
+        "en": "Team and visitor at the CrownDent clinic",
+        "bn": "Team and visitor at the CrownDent clinic"
+      },
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "clinic-photo-dentists-together",
+      "title": {
+        "en": "Dental team",
+        "bn": "Dental team"
+      },
+      "caption": {
+        "en": "CrownDent dentists in a group photograph",
+        "bn": "CrownDent dentists in a group photograph"
+      },
+      "category": {
+        "en": "Our Team",
+        "bn": "Our Team"
+      },
+      "imageUrl": "/assets/clinic/gallery/dentists-together.webp",
+      "altText": {
+        "en": "CrownDent dentists in a group photograph",
+        "bn": "CrownDent dentists in a group photograph"
+      },
+      "consentVerified": true,
+      "status": "published"
     }
   ],
   "blogPosts": [
@@ -1792,8 +2078,8 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
         "bn": "ক্লিনিকটি কোথায় অবস্থিত?"
       },
       "answer": {
-        "en": "63/C Asad Avenue, Mother's Home, 4th Floor, Mohammadpur, Dhaka 1207, Bangladesh.",
-        "bn": "৬৩/সি আসাদ এভিনিউ, মাদারস হোম, ৪র্থ তলা, মোহাম্মদপুর, ঢাকা ১২০৭, বাংলাদেশ।"
+        "en": "63/C Asad Avenue, Mohammadpur, Dhaka, Bangladesh. Please call us for directions before visiting.",
+        "bn": "৬৩/সি আসাদ এভিনিউ, মোহাম্মদপুর, ঢাকা, বাংলাদেশ। আসার আগে দিকনির্দেশনার জন্য অনুগ্রহ করে কল করুন।"
       },
       "category": {
         "en": "Location & Hours",

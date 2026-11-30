@@ -103,7 +103,7 @@ export const Header: React.FC = () => {
 
       {/* Section 2: Sticky Navigation Header (Clean 3-Zone Top Bar Contract) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 min-h-16 md:min-h-20 flex items-center justify-between gap-3 md:gap-6">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 min-h-16 lg:min-h-24 flex items-center justify-between gap-3 md:gap-6">
           {/* Zone 1: Brand Title */}
           <a
             href="/"
@@ -114,12 +114,14 @@ export const Header: React.FC = () => {
             className="inline-flex items-center gap-2 text-[#103B4A] font-display font-bold text-sm md:text-lg tracking-tight whitespace-nowrap min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159C98] rounded"
           >
             {settings.clinicLogoUrl ? (
-              <img
-                src={settings.clinicLogoUrl}
-                alt={tText(settings.brandName, lang)}
-                referrerPolicy="no-referrer"
-                className="h-10 md:h-14 w-auto max-w-[160px] sm:max-w-[220px] lg:max-w-[300px] object-contain"
-              />
+              <>
+                <img src="/assets/clinic/crowndent-mark.png" alt="" className="sm:hidden h-11 w-11 object-contain shrink-0" />
+                <span className="hidden min-[360px]:flex sm:hidden flex-col leading-none" aria-label={tText(settings.brandName, lang)}>
+                  <span className="text-[17px] font-extrabold tracking-tight">Crown<span className="text-[#159C98]">Dent</span></span>
+                  <span className="text-[9px] tracking-[0.22em] mt-1">DENTAL CARE</span>
+                </span>
+                <img src={settings.clinicLogoUrl} alt={tText(settings.brandName, lang)} className="hidden sm:block w-[210px] lg:w-[260px] h-auto object-contain shrink-0" />
+              </>
             ) : (
               <CrownDentMark className="w-7 h-7 shrink-0" />
             )}

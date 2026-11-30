@@ -64,7 +64,7 @@ export const UI_COPY = {
       doctorsKicker: 'Clinical Roster',
       doctorsTitle: 'Meet Our Dental Professionals',
       doctorsSubtitle:
-        'Profiles below reflect historical roster records. Full biographies, BMDC registration numbers, portraits and verified schedules are updated as confirmed by the clinic.',
+        'Meet the dentists featured by CrownDent. Please contact the clinic to confirm current availability and appointment times.',
       viewAllDoctors: 'Meet All Doctors',
       viewProfile: 'View Profile',
       requestWithDoctor: 'Request Appointment',
@@ -75,7 +75,7 @@ export const UI_COPY = {
       galleryKicker: 'Clinic Spaces',
       galleryTitle: 'Clinic Gallery',
       galleryNote:
-        'Authentic clinic photographs are being collected directly from CrownDent Dental Care so patients only see genuine clinic premises.',
+        'Explore real moments from CrownDent: our dental team, treatment rooms, and patient care.',
       viewGallery: 'Open Clinic Gallery',
       reviewsKicker: 'Patient Feedback Policy',
       reviewsTitle: 'Patient Testimonials & Verification',
