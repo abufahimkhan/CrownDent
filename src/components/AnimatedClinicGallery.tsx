@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, Pause, Play, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { GalleryItem, Language } from '../types/clinic.ts';
 import { tText } from '../i18n/uiCopy.ts';
 import { GalleryVisualCard } from './ClinicArtwork.tsx';
@@ -17,7 +17,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [viewerOpen, setViewerOpen] = useState(false);
 
   const categories = useMemo(() => {
@@ -37,12 +36,12 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
   const activeItem = filtered[safeIndex] || items[0];
 
   useEffect(() => {
-    if (!isPlaying || viewerOpen || filtered.length <= 1) return;
+    if (viewerOpen || filtered.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % filtered.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [isPlaying, viewerOpen, filtered.length]);
+  }, [viewerOpen, filtered.length]);
 
   useEffect(() => {
     if (!viewerOpen) return;
@@ -112,23 +111,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
               </button>
             ))}
           </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsPlaying((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#103B4A] hover:border-[#159C98] transition-colors"
-            >
-              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              {isPlaying
-                ? lang === 'bn'
-                  ? 'বিরতি দিন'
-                  : 'Pause Tour'
-                : lang === 'bn'
-                ? 'চালু করুন'
-                : 'Play Tour'}
-            </button>
-          </div>
         </div>
       )}
 
@@ -136,7 +118,7 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
       <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div key={activeItem.id} className="lg:col-span-7 p-4 md:p-5 bg-[#F8FAFC] cd-slide-fade">
-            <button type="button" onClick={() => setViewerOpen(true)} aria-label={`View full image: ${tText(activeItem.title, lang)}`} className="relative block w-full text-left group">
+            <button type="button" onClick={() => setViewerOpen(true)} aria-label={`Open image: ${tText(activeItem.title, lang)}`} className="relative block w-full text-left group">
               <GalleryVisualCard
                 imageUrl={activeItem.imageUrl}
                 altText={tText(activeItem.altText, lang)}
@@ -144,7 +126,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
                 index={safeIndex}
                 animated
               />
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#103B4A]/90 px-3 py-2 text-xs font-semibold text-white"><Expand className="h-4 w-4" /> {lang === 'bn' ? 'বড় করে দেখুন' : 'View full image'}</span>
             </button>
           </div>
 
@@ -202,22 +183,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
                   </button>
                 </div>
 
-                {!showFilterAndMarquee && (
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#103B4A] hover:text-[#159C98]"
-                  >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                    {isPlaying
-                      ? lang === 'bn'
-                        ? 'বিরতি'
-                        : 'Pause'
-                      : lang === 'bn'
-                      ? 'চালু'
-                      : 'Autoplay'}
-                  </button>
-                )}
               </div>
             </div>
           </div>
@@ -277,8 +242,8 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-display font-semibold text-sm text-[#103B4A]">
               {lang === 'bn'
-                ? 'চলমান ক্লিনিক প্রদর্শনী (মাউস রাখলে থামবে)'
-                : 'Continuous Clinic Showcase (Hover to Pause)'}
+                ? 'চলমান ক্লিনিক প্রদর্শনী'
+                : 'Continuous Clinic Showcase'}
             </h3>
           </div>
           <div className="cd-marquee-container overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-r from-[#E8F6F4] via-white to-[#E0F2FE] py-5">

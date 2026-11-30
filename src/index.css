@@ -224,10 +224,6 @@
   animation: cdMarqueeScroll 32s linear infinite;
 }
 
-.cd-marquee-container:hover .cd-marquee-track {
-  animation-play-state: paused;
-}
-
 .cd-card-interactive {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
