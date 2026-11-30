@@ -1,7 +1,7 @@
 import React from 'react';
 import { MapPin, Sparkles } from 'lucide-react';
 
-export const HeroDentalPhoto: React.FC<{ addressLabel: string; hoursLabel: string }> = ({ addressLabel, hoursLabel }) => (
+export const HeroDentalPhoto: React.FC<{ addressLabel: string; hoursLabel: string; mapsUrl: string }> = ({ addressLabel, hoursLabel, mapsUrl }) => (
   <div className="cd-hero-photo relative h-full min-h-[460px] sm:min-h-[500px] overflow-hidden rounded-[2rem] border-[6px] border-white shadow-[0_30px_75px_-30px_rgba(10,63,79,.45)]">
     <img
       src="/assets/clinic/gallery/tareq-patient.webp"
@@ -15,7 +15,7 @@ export const HeroDentalPhoto: React.FC<{ addressLabel: string; hoursLabel: strin
     </div>
     <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 text-white">
       <p className="inline-flex items-center gap-2 text-sm font-semibold"><MapPin className="h-4 w-4 shrink-0 text-[#77e8d7]" /> CrownDent Dental Care</p>
-      <p className="mt-1 text-xs text-white/85 line-clamp-1">{addressLabel}</p>
+      <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs text-white/85 hover:underline">{addressLabel}</a>
       <p className="mt-2 text-xs text-[#9df1e5] line-clamp-1">{hoursLabel}</p>
     </div>
   </div>

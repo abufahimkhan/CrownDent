@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
             <h3 className="text-sm font-semibold text-white mb-4">{copy.footer.contactTitle}</h3>
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#159C98] shrink-0 mt-0.5" />
-              <span className="leading-relaxed">{tText(settings.address, lang)}</span>
+              <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="leading-relaxed hover:text-white hover:underline">{tText(settings.address, lang)}</a>
             </div>
             <div className="flex items-start gap-2.5">
               <Phone className="w-4 h-4 text-[#159C98] shrink-0 mt-0.5" />

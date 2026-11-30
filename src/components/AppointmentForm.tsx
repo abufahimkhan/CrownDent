@@ -41,8 +41,8 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
   const dialogRef = useRef<HTMLDivElement>(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [submittedResult, setSubmittedResult] = useState<{
-    referenceId: string;
-    emailDelivered: boolean;
+    referenceId?: string;
+    saved: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -137,6 +137,27 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
       setErrorMsg('Please select a treatment and preferred time window.');
       return;
     }
+    const whatsappDigits = settings.whatsappNumber.replace(/\D/g, '');
+    if (!settings.whatsappVerified || !whatsappDigits) {
+      setErrorMsg(
+        lang === 'bn'
+          ? 'ক্লিনিকের WhatsApp নম্বর উপলব্ধ নেই। অনুগ্রহ করে ফোনে যোগাযোগ করুন।'
+          : 'The clinic WhatsApp number is unavailable. Please call the clinic instead.'
+      );
+      return;
+    }
+
+    const whatsappWindow = window.open('about:blank', '_blank');
+    if (!whatsappWindow) {
+      setErrorMsg(
+        lang === 'bn'
+          ? 'WhatsApp খুলতে পপ-আপ অনুমতি দিন, তারপর আবার চেষ্টা করুন।'
+          : 'Please allow pop-ups to open WhatsApp, then try again.'
+      );
+      return;
+    }
+    whatsappWindow.opener = null;
+
     submissionLock.current = true;
     setSubmitting(true);
     try {
@@ -160,24 +181,67 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
         error?: string;
       };
       if (!res.ok) {
+        whatsappWindow.close();
         setErrorMsg(payload.error || 'Could not submit appointment request.');
         return;
       }
 
+      const treatmentName = tText(
+        treatments.find((treatment) => treatment.slug === preferredTreatmentSlug)?.name,
+        lang
+      );
+      const doctorName =
+        preferredDoctorSlug === 'any'
+          ? copy.booking.anyDoctor
+          : tText(doctors.find((doctor) => doctor.slug === preferredDoctorSlug)?.name, lang);
+      const message =
+        lang === 'bn'
+          ? [
+              'আমি একটি অ্যাপয়েন্টমেন্টের অনুরোধ করতে চাই।',
+              `রোগীর নাম: ${fullName.trim()}`,
+              `মোবাইল নম্বর: ${validPhone.formattedLocal}`,
+              `চিকিৎসা: ${treatmentName}`,
+              `পছন্দের চিকিৎসক: ${doctorName}`,
+              `পছন্দের তারিখ: ${preferredDate}`,
+              `পছন্দের সময়: ${preferredTime}`,
+              `রেফারেন্স: ${payload.referenceId || 'PENDING'}`,
+            ].join('\n')
+          : [
+              'I would like to request an appointment.',
+              `Patient name: ${fullName.trim()}`,
+              `Mobile number: ${validPhone.formattedLocal}`,
+              `Preferred treatment: ${treatmentName}`,
+              `Preferred dentist: ${doctorName}`,
+              `Preferred date: ${preferredDate}`,
+              `Preferred time: ${preferredTime}`,
+              `Reference: ${payload.referenceId || 'PENDING'}`,
+            ].join('\n');
+      whatsappWindow.location.href = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
+
       setSubmittedResult({
         referenceId: payload.referenceId || 'PENDING',
-        emailDelivered: payload.emailDelivered === true,
+        saved: true,
       });
       setFullName('');
       setMobileNumber('');
       setConsentAccepted(false);
       setBookingPrefill({});
     } catch {
-      setErrorMsg(
-        lang === 'bn'
-          ? 'নেটওয়ার্ক সমস্যা হয়েছে। অনুগ্রহ করে ০১৮১৭-৫৪৫৮৬৯ নম্বরে কল করুন।'
-          : 'Network error while submitting request. Please call 01817-545869.'
-      );
+      const treatmentName = tText(treatments.find((t) => t.slug === preferredTreatmentSlug)?.name, lang);
+      const doctorName = preferredDoctorSlug === 'any'
+        ? copy.booking.anyDoctor
+        : tText(doctors.find((d) => d.slug === preferredDoctorSlug)?.name, lang);
+      const message = [
+        'CrownDent Dental Care — appointment request',
+        `Patient name: ${fullName.trim()}`,
+        `Mobile number: ${validPhone.formattedLocal}`,
+        `Preferred treatment: ${treatmentName}`,
+        `Preferred dentist: ${doctorName}`,
+        `Preferred date: ${preferredDate}`,
+        `Preferred time: ${preferredTime}`,
+      ].join('\n');
+      whatsappWindow.location.href = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
+      setSubmittedResult({ saved: false });
     } finally {
       submissionLock.current = false;
       setSubmitting(false);
@@ -191,10 +255,9 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
           <button ref={closeRef} type="button" onClick={() => setSubmittedResult(null)} aria-label="Close appointment confirmation" className="absolute right-3 top-3 rounded-full p-2 text-slate-600 hover:bg-slate-100"><X className="h-5 w-5" /></button>
           <div className="mb-3 flex justify-center pr-6">{settings.clinicLogoUrl ? <img src={settings.clinicLogoUrl} alt="CrownDent Dental Care" className="h-9 w-auto max-w-[160px] object-contain" /> : <CrownDentMark className="h-9 w-9" />}</div>
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F6F4]"><CheckCircle2 className="h-8 w-8 text-[#159C98]" /></div>
-          <h2 id="appointment-success-heading" className="font-display text-xl font-bold leading-tight text-[#103B4A] sm:text-2xl">Appointment request received</h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">Your request has been saved. Our clinic team will contact you to confirm availability.</p>
-          <p className="mt-5 rounded-xl border border-[#159C98]/20 bg-[#F6FAFA] p-3 text-sm text-[#103B4A]">Reference: <strong className="break-all">{submittedResult.referenceId}</strong></p>
-          {!submittedResult.emailDelivered && <p className="mt-3 text-xs leading-relaxed text-amber-800">The email notification could not be confirmed. Your request is saved; please call the clinic if you need a prompt response.</p>}
+          <h2 id="appointment-success-heading" className="font-display text-xl font-bold leading-tight text-[#103B4A] sm:text-2xl">{submittedResult.saved ? 'Appointment request saved' : 'Complete your request in WhatsApp'}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">{submittedResult.saved ? 'Your request was saved. WhatsApp has opened with the details; press Send there to notify the clinic.' : 'WhatsApp has opened with your appointment details. Press Send there to deliver the request to the clinic. It is not submitted until you send the message.'}</p>
+          {submittedResult.saved && <p className="mt-5 rounded-xl border border-[#159C98]/20 bg-[#F6FAFA] p-3 text-sm text-[#103B4A]">Reference: <strong className="break-all">{submittedResult.referenceId}</strong></p>}
           <button type="button" onClick={() => { setSubmittedResult(null); navigate('/'); }} className="mt-5 w-full rounded-xl bg-[#159C98] px-4 py-3 font-semibold text-white hover:bg-[#103B4A]">Back to Home</button>
           <p className="mt-3 text-xs text-slate-500">Your appointment is subject to confirmation by the clinic.</p>
         </div>

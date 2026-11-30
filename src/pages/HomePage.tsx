@@ -16,6 +16,7 @@ import { HeroDentalPhoto } from '../components/HeroDentalPhoto.tsx';
 import { DoctorCard } from '../components/DoctorCard.tsx';
 import { AnimatedClinicGallery } from '../components/AnimatedClinicGallery.tsx';
 import { ClinicMap } from '../components/ClinicMap.tsx';
+import { DENTAL_STOCK_PHOTOS, TreatmentPhoto } from '../components/TreatmentPhoto.tsx';
 
 const SOFT_CARD_THEMES = [
   'bg-[#E8F6F4] border-[#159C98]/25 hover:bg-[#DFF3F0] hover:border-[#159C98]/55',
@@ -50,6 +51,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
     <div className={lang === 'bn' ? 'lang-bn' : ''}>
       {/* 3. Hero Section (Colorful radial wash + CSS entrance animation) */}
       <section className="cd-colorful-hero-bg relative border-b border-[#cbe9e8] overflow-hidden isolate">
+        <div className="absolute inset-0 bg-[url('/assets/clinic/gallery/modern-treatment-room.webp')] bg-cover bg-center opacity-[0.12]" aria-hidden="true" />
         <div className="cd-hero-orb cd-hero-orb-one" aria-hidden="true" />
         <div className="cd-hero-orb cd-hero-orb-two" aria-hidden="true" />
         <svg className="cd-hero-tooth cd-hero-tooth-one" viewBox="0 0 64 70" fill="none" aria-hidden="true"><path d="M14 7C5 11 6 26 12 37c4 8 4 21 9 24 5 5 6-11 11-16 5 5 6 19 11 16 5-3 5-16 9-24 6-11 7-26-2-30-9-5-13 2-18 2S23 2 14 7Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/></svg>
@@ -101,6 +103,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
               <HeroDentalPhoto
                 addressLabel={tText(settings.address, lang)}
                 hoursLabel={hoursText}
+                mapsUrl={settings.googleMapsShareUrl}
               />
             </div>
           </div>
@@ -117,13 +120,25 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
             {copy.highlights.items.map((item, idx) => (
               <div
                 key={item.title}
-                className={`rounded-xl border p-5 flex flex-col justify-between cd-card-interactive cd-reveal cd-stagger-${
+                className={`rounded-xl border overflow-hidden flex flex-col justify-between cd-card-interactive cd-reveal cd-stagger-${
                   idx + 1
                 } ${highlightsReveal.visible ? 'is-visible' : ''} ${
                   SOFT_CARD_THEMES[idx % SOFT_CARD_THEMES.length]
                 }`}
               >
-                <div>
+                <img
+                  src={[
+                    DENTAL_STOCK_PHOTOS.highlightOralCare,
+                    DENTAL_STOCK_PHOTOS.highlightInstruments,
+                    DENTAL_STOCK_PHOTOS.highlightXray,
+                    DENTAL_STOCK_PHOTOS.highlightOrthodontics,
+                  ][idx % 4]}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-32 w-full object-cover"
+                />
+                <div className="p-5">
                   <span className="text-xs font-semibold text-[#159C98] tabular-nums">
                     0{idx + 1}.
                   </span>
@@ -172,14 +187,14 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
             {featuredTreatments.map((treatment, idx) => (
               <article
                 key={treatment.slug}
-                className={`rounded-xl border p-5 flex flex-col justify-between cd-card-interactive cd-reveal cd-stagger-${
+                className={`rounded-xl border overflow-hidden flex flex-col justify-between cd-card-interactive cd-reveal cd-stagger-${
                   (idx % 4) + 1
                 } ${treatmentsReveal.visible ? 'is-visible' : ''} ${
                   SOFT_CARD_THEMES[idx % SOFT_CARD_THEMES.length]
                 }`}
               >
-                <div>
-                  <p className="text-xs font-medium text-[#159C98]">{tText(treatment.category, lang)}</p>
+                <TreatmentPhoto slug={treatment.slug} name={tText(treatment.name, lang)} className="h-40" />
+                <div className="p-5">
                   <h3 className="font-display font-semibold text-base text-[#103B4A] mt-1.5">
                     {tText(treatment.name, lang)}
                   </h3>
@@ -187,7 +202,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
                     {tText(treatment.cardDescription, lang)}
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#103B4A]/10 flex items-center justify-between">
+                <div className="mx-5 mb-5 mt-auto pt-3 border-t border-[#103B4A]/10 flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => navigate(`/treatments/${treatment.slug}`)}
@@ -635,9 +650,9 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
                   <h3 className="text-xs font-semibold text-slate-500">
                     {lang === 'bn' ? 'ঠিকানা' : 'Clinic Address'}
                   </h3>
-                  <p className="text-sm font-medium text-[#103B4A] mt-1 leading-relaxed">
+                  <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-[#103B4A] mt-1 leading-relaxed hover:underline">
                     {tText(settings.address, lang)}
-                  </p>
+                  </a>
                 </div>
               </div>
 

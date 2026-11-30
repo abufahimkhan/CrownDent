@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Info, Search } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext.tsx';
 import { UI_COPY, tText } from '../i18n/uiCopy.ts';
+import { TreatmentPhoto } from '../components/TreatmentPhoto.tsx';
 
 const TREATMENT_CARD_THEMES = [
   'bg-[#E8F6F4] border-[#159C98]/25 hover:bg-[#DFF3F0] hover:border-[#159C98]/55',
@@ -105,12 +106,12 @@ export const TreatmentsPage: React.FC = () => {
           {filtered.map((t, idx) => (
             <article
               key={t.slug}
-              className={`rounded-xl border p-6 flex flex-col justify-between cd-card-interactive ${
+              className={`rounded-xl border overflow-hidden flex flex-col justify-between cd-card-interactive ${
                 TREATMENT_CARD_THEMES[idx % TREATMENT_CARD_THEMES.length]
               }`}
             >
-              <div>
-                <p className="text-xs font-medium text-[#159C98]">{tText(t.category, lang)}</p>
+              <TreatmentPhoto slug={t.slug} name={tText(t.name, lang)} className="h-48" />
+              <div className="p-6">
                 <h2 className="font-display font-semibold text-lg text-[#103B4A] mt-1.5">
                   {tText(t.name, lang)}
                 </h2>
@@ -118,7 +119,7 @@ export const TreatmentsPage: React.FC = () => {
                   {tText(t.cardDescription, lang)}
                 </p>
               </div>
-              <div className="mt-6 pt-3 border-t border-[#103B4A]/10 flex items-center justify-between">
+              <div className="mx-6 mb-6 mt-auto pt-3 border-t border-[#103B4A]/10 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => navigate(`/treatments/${t.slug}`)}
@@ -190,6 +191,7 @@ export const TreatmentDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           {tText(treatment.fullDescription, lang)}
         </p>
       </div>
+      <TreatmentPhoto slug={treatment.slug} name={tText(treatment.name, lang)} className="mt-6 h-56 rounded-2xl md:h-80" />
 
       {treatment.requiresEquipmentNote && (
         <div className="mt-6 rounded-xl bg-[#E8F6F4] border border-[#159C98]/30 p-4 flex items-start gap-3 text-sm text-[#103B4A]">

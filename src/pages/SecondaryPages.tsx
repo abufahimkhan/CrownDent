@@ -5,6 +5,7 @@ import { UI_COPY, tText } from '../i18n/uiCopy.ts';
 import { AppointmentForm } from '../components/AppointmentForm.tsx';
 import { ClinicMap } from '../components/ClinicMap.tsx';
 import { AnimatedClinicGallery } from '../components/AnimatedClinicGallery.tsx';
+import { DENTAL_STOCK_PHOTOS } from '../components/TreatmentPhoto.tsx';
 
 const CARD_STRIPES = [
   'border-t-4 border-t-[#159C98]',
@@ -28,6 +29,30 @@ export const AboutPage: React.FC = () => {
         <p className="text-base md:text-lg text-slate-600 leading-relaxed">
           {tText(settings.aboutSummary, lang)}
         </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <img
+          src={DENTAL_STOCK_PHOTOS.aboutToothModel}
+          alt={lang === 'bn' ? 'দাঁতের ক্লোজ-আপ মডেল' : 'Close-up dental tooth model'}
+          loading="lazy"
+          decoding="async"
+          className="h-64 w-full rounded-2xl object-cover shadow-sm sm:col-span-2 sm:h-80 lg:col-span-1 lg:row-span-2 lg:h-full"
+        />
+        <img
+          src={DENTAL_STOCK_PHOTOS.aboutModel}
+          alt={lang === 'bn' ? 'দাঁতের ইমপ্লান্টের স্বচ্ছ মডেল' : 'Transparent dental implant model'}
+          loading="lazy"
+          decoding="async"
+          className="h-64 w-full rounded-2xl object-cover shadow-sm sm:h-80 lg:h-64"
+        />
+        <img
+          src={DENTAL_STOCK_PHOTOS.aboutSmile}
+          alt={lang === 'bn' ? 'স্বাভাবিক দাঁতসহ হাসি' : 'Natural smile showing teeth'}
+          loading="lazy"
+          decoding="async"
+          className="h-64 w-full rounded-2xl object-cover shadow-sm sm:h-80 lg:h-64"
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -59,9 +84,9 @@ export const AboutPage: React.FC = () => {
           <h2 className="font-display font-semibold text-lg text-[#103B4A]">
             {lang === 'bn' ? 'আমাদের চিকিৎসক ও সেবাসমূহ দেখুন' : 'Explore Services & Clinicians'}
           </h2>
-          <p className="text-sm text-[#172B38]/80 mt-1">
+          <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="block text-sm text-[#172B38]/80 mt-1 hover:underline">
             {tText(settings.address, lang)}
-          </p>
+          </a>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
           <button
@@ -122,7 +147,7 @@ export const BookAppointmentPage: React.FC = () => {
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#159C98] shrink-0 mt-0.5" />
-                <span>{tText(settings.address, lang)}</span>
+                <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{tText(settings.address, lang)}</a>
               </div>
             </div>
           </div>
@@ -434,9 +459,9 @@ export const ContactPage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceede
                 <h2 className="text-xs font-semibold text-slate-500">
                   {lang === 'bn' ? 'ক্লিনিকের ঠিকানা' : 'Address'}
                 </h2>
-                <p className="text-sm font-medium text-[#103B4A] mt-1 leading-relaxed">
+                <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-[#103B4A] mt-1 leading-relaxed hover:underline">
                   {tText(settings.address, lang)}
-                </p>
+                </a>
               </div>
             </div>
 

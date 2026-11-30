@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Pause, Play, X } from 'lucide-react';
 import type { GalleryItem, Language } from '../types/clinic.ts';
 import { tText } from '../i18n/uiCopy.ts';
 import { GalleryVisualCard } from './ClinicArtwork.tsx';
@@ -18,6 +18,7 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [viewerOpen, setViewerOpen] = useState(false);
 
   const categories = useMemo(() => {
     const map: Record<string, string> = {};
@@ -36,12 +37,28 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
   const activeItem = filtered[safeIndex] || items[0];
 
   useEffect(() => {
-    if (!isPlaying || filtered.length <= 1) return;
+    if (!isPlaying || viewerOpen || filtered.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % filtered.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [isPlaying, filtered.length]);
+  }, [isPlaying, viewerOpen, filtered.length]);
+
+  useEffect(() => {
+    if (!viewerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setViewerOpen(false);
+      if (event.key === 'ArrowLeft') setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+      if (event.key === 'ArrowRight') setActiveIndex((prev) => (prev + 1) % filtered.length);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [viewerOpen, filtered.length]);
 
   if (!activeItem) {
     return null;
@@ -119,7 +136,7 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
       <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div key={activeItem.id} className="lg:col-span-7 p-4 md:p-5 bg-[#F8FAFC] cd-slide-fade">
-            <div className="relative">
+            <button type="button" onClick={() => setViewerOpen(true)} aria-label={`View full image: ${tText(activeItem.title, lang)}`} className="relative block w-full text-left group">
               <GalleryVisualCard
                 imageUrl={activeItem.imageUrl}
                 altText={tText(activeItem.altText, lang)}
@@ -127,7 +144,8 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
                 index={safeIndex}
                 animated
               />
-            </div>
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#103B4A]/90 px-3 py-2 text-xs font-semibold text-white"><Expand className="h-4 w-4" /> {lang === 'bn' ? 'বড় করে দেখুন' : 'View full image'}</span>
+            </button>
           </div>
 
           <div className="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between bg-white">
@@ -214,7 +232,7 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
             <button
               key={item.id}
               type="button"
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => { setActiveIndex(idx); setViewerOpen(true); }}
               className={`text-left rounded-xl border p-3 bg-white cd-card-interactive transition-all ${
                 isActive
                   ? 'border-[#159C98] ring-2 ring-[#159C98]/25'
@@ -229,7 +247,6 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
                 animated={isActive}
               />
               <div className="mt-3 px-1">
-                <p className="text-xs font-medium text-[#159C98]">{tText(item.category, lang)}</p>
                 <h4 className="font-display font-semibold text-sm text-[#103B4A] mt-0.5 line-clamp-1">
                   {tText(item.title, lang)}
                 </h4>
@@ -238,6 +255,21 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
           );
         })}
       </div>
+
+      {viewerOpen && (
+        <div role="dialog" aria-modal="true" aria-label={tText(activeItem.title, lang)} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#061a24]/95 p-4 sm:p-8" onClick={() => setViewerOpen(false)}>
+          <button type="button" aria-label="Close image viewer" onClick={() => setViewerOpen(false)} className="absolute right-4 top-4 z-10 rounded-full bg-white/15 p-3 text-white hover:bg-white/25"><X className="h-5 w-5" /></button>
+          <div className="flex w-full max-w-6xl items-center justify-center gap-2 sm:gap-5" onClick={(event) => event.stopPropagation()}>
+            <button type="button" aria-label="Previous image" onClick={goPrev} className="shrink-0 rounded-full bg-white/15 p-2 text-white hover:bg-white/25 sm:p-3"><ChevronLeft className="h-5 w-5" /></button>
+            <img src={activeItem.imageUrl} alt={tText(activeItem.altText, lang)} className="max-h-[76dvh] min-w-0 max-w-full rounded-xl object-contain" />
+            <button type="button" aria-label="Next image" onClick={goNext} className="shrink-0 rounded-full bg-white/15 p-2 text-white hover:bg-white/25 sm:p-3"><ChevronRight className="h-5 w-5" /></button>
+          </div>
+          <div className="mt-4 text-center text-white" onClick={(event) => event.stopPropagation()}>
+            <p className="font-semibold">{tText(activeItem.title, lang)} <span className="ml-2 text-sm text-white/65">{safeIndex + 1} / {filtered.length}</span></p>
+            <p className="mt-1 max-w-xl text-sm text-white/75">{tText(activeItem.caption, lang)}</p>
+          </div>
+        </div>
+      )}
 
       {/* Continuous Animated Marquee Filmstrip on full Gallery Page */}
       {showFilterAndMarquee && items.length >= 2 && (
