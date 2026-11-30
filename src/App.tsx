@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { MessageCircle, Phone } from 'lucide-react';
 import { ClinicProvider, useClinic } from './context/ClinicContext.tsx';
 import { Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
@@ -98,6 +99,12 @@ const AppRouter: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }) => {
       <main className="flex-1">{page}</main>
       <Footer />
       <MobileStickyBar />
+      {route !== '/admin' && (
+        <div className="hidden md:flex fixed right-5 bottom-6 z-40 flex-col gap-2" aria-label="Quick clinic contact">
+          <a href="tel:+8801817545869" title="Call CrownDent" aria-label="Call CrownDent" className="w-12 h-12 rounded-full bg-[#103B4A] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform"><Phone className="w-5 h-5" /></a>
+          <a href={`https://wa.me/8801817545869?text=${encodeURIComponent('Hello CrownDent Dental Care, I would like to know more about your dental services and book an appointment.')}`} target="_blank" rel="noopener noreferrer" title="Chat with CrownDent on WhatsApp" aria-label="Chat with CrownDent on WhatsApp" className="w-12 h-12 rounded-full bg-[#159C98] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform"><MessageCircle className="w-5 h-5" /></a>
+        </div>
+      )}
     </div>
   );
 };

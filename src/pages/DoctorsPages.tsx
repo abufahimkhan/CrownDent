@@ -28,7 +28,7 @@ export const DoctorsPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {doctors.map((doc, idx) => (
           <article
             key={doc.slug}
@@ -36,11 +36,11 @@ export const DoctorsPage: React.FC = () => {
               DOCTOR_STRIPES[idx % DOCTOR_STRIPES.length]
             }`}
           >
-            <div className="flex items-start gap-4">
+            <div className="space-y-4">
               <DoctorPortrait
                 name={tText(doc.name, lang)}
                 photoUrl={doc.photoUrl}
-                className="w-20 h-20"
+                className="w-full aspect-[4/5]"
               />
               <div className="min-w-0">
                 <h2 className="font-display font-semibold text-xl text-[#103B4A]">
@@ -133,7 +133,7 @@ export const DoctorDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           <DoctorPortrait
             name={tText(doc.name, lang)}
             photoUrl={doc.photoUrl}
-            className="w-24 h-24"
+            className="w-40 sm:w-48 aspect-[4/5]"
           />
           <div>
             <h1 className="font-display font-bold text-2xl md:text-3xl text-[#103B4A]">

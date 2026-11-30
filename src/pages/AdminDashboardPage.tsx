@@ -16,6 +16,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext.tsx';
+import { apiFetch } from '../utils/apiFetch.ts';
 import type {
   AppointmentStatus,
   ClinicDatabase,
@@ -94,7 +95,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   const checkAuthStatus = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/auth-status');
+      const res = await apiFetch('/api/admin/auth-status');
       if (res.ok) {
         const json = (await res.json()) as {
           configured: boolean;
@@ -118,7 +119,7 @@ export const AdminDashboardPage: React.FC = () => {
   const loadDashboard = useCallback(
     async (bearer: string) => {
       try {
-        const res = await fetch('/api/admin/dashboard', {
+        const res = await apiFetch('/api/admin/dashboard', {
           headers: { Authorization: `Bearer ${bearer}` },
         });
         if (res.status === 401) {
@@ -141,7 +142,7 @@ export const AdminDashboardPage: React.FC = () => {
     async (url: string, options: RequestInit = {}) => {
       setErrorBanner('');
       setStatusBanner('');
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         ...options,
         headers: {
           'Content-Type': 'application/json',
@@ -176,7 +177,7 @@ export const AdminDashboardPage: React.FC = () => {
     }
     setAuthBusy(true);
     try {
-      const res = await fetch('/api/admin/bootstrap', {
+      const res = await apiFetch('/api/admin/bootstrap', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcodeInput }),
@@ -203,7 +204,7 @@ export const AdminDashboardPage: React.FC = () => {
     setAuthError('');
     setAuthBusy(true);
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await apiFetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcodeInput }),

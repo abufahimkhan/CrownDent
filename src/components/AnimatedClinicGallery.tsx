@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react';
 import type { GalleryItem, Language } from '../types/clinic.ts';
 import { tText } from '../i18n/uiCopy.ts';
@@ -19,6 +19,9 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const touchStartX = useRef<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const categories = useMemo(() => {
     const map: Record<string, string> = {};
@@ -35,6 +38,34 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
 
   const safeIndex = filtered.length > 0 ? activeIndex % filtered.length : 0;
   const activeItem = filtered[safeIndex] || items[0];
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightboxOpen(false);
+      if (event.key === 'ArrowLeft') setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+      if (event.key === 'ArrowRight') setActiveIndex((prev) => (prev + 1) % filtered.length);
+      if (event.key === 'Tab') {
+        const buttons = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button');
+        if (!buttons?.length) return;
+        if (event.shiftKey && document.activeElement === buttons[0]) {
+          event.preventDefault();
+          buttons[buttons.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === buttons[buttons.length - 1]) {
+          event.preventDefault();
+          buttons[0].focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxOpen, filtered.length]);
 
   useEffect(() => {
     if (!isPlaying || lightboxOpen || filtered.length <= 1) return;
@@ -63,10 +94,19 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
       {/* Lightbox Modal */}
       {lightboxOpen && (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-50 bg-[#0B2A35]/90 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={tText(activeItem.title, lang)}
+          onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+          onTouchEnd={(event) => {
+            if (touchStartX.current === null) return;
+            const delta = event.changedTouches[0]?.clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(delta) < 50) return;
+            setActiveIndex((prev) => (prev + (delta < 0 ? 1 : filtered.length - 1)) % filtered.length);
+          }}
         >
           <div className="max-w-4xl w-full bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-2xl cd-slide-fade">
             <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
@@ -79,6 +119,7 @@ export const AnimatedClinicGallery: React.FC<AnimatedClinicGalleryProps> = ({
                 </h3>
               </div>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={() => setLightboxOpen(false)}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-[#103B4A]"

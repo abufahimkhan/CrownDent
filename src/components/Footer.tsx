@@ -31,10 +31,9 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand summary */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5 text-white font-display font-bold text-lg">
-              <CrownDentMark className="w-7 h-7" />
-              <span>{tText(settings.brandName, lang)}</span>
-            </div>
+            <a href="/" onClick={(event) => { event.preventDefault(); navigate('/'); }} className="inline-flex items-center gap-2.5 text-white font-display font-bold text-lg" aria-label="CrownDent Dental Care home">
+              {settings.clinicLogoUrl ? <img src={settings.clinicLogoUrl} alt="CrownDent Dental Care" className="h-14 w-auto max-w-full object-contain" /> : <><CrownDentMark className="w-7 h-7" /><span>{tText(settings.brandName, lang)}</span></>}
+            </a>
             <p className="text-sm text-[#E8F6F4]/80 leading-relaxed">
               {tText(settings.tagline, lang)}. {copy.topBar.locationShort}.
             </p>

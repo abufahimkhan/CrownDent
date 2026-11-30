@@ -1,21 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# CrownDent Dental Care
 
-# Run and deploy your AI Studio app
+Install dependencies with `npm install`, then start the React and Express app
+with `npm run dev`. Run `npm run lint` and `npm run build` before deployment.
 
-This contains everything you need to run your app locally.
+## Deployment
 
-View your app in AI Studio: https://ai.studio/apps/8fdeff40-3ce1-49fc-8095-26ad4d9b6492
+The Vercel build produces the Vite frontend. The Express server in `server.ts`
+is not included in that static deployment. Its `/api/*` routes, appointment
+storage, and staff dashboard require a separate persistent Node server (or a
+serverless migration backed by an external database). Do not accept live
+appointments through the Vercel frontend until those routes are connected and
+tested. The app's local JSON store is not durable on Vercel functions.
 
-## Run Locally
+For a separately hosted API, set `VITE_API_ORIGIN` in Vercel to the API's HTTPS
+origin. Set `PUBLIC_SITE_ORIGIN` on the API host to the Vercel site's HTTPS
+origin. The API host needs persistent writable storage and a stable
+`SESSION_SECRET` for staff sessions.
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-# CrownDent
+For automatic appointment email on the Node server, configure `SMTP_HOST`,
+`SMTP_PORT=465`, `SMTP_USER`, `SMTP_PASSWORD`, and optionally `SMTP_FROM` as
+server-side environment variables. Without them, the request is stored but no
+email is sent. See `.env.example`.

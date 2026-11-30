@@ -157,9 +157,11 @@ export const DoctorPortrait: React.FC<{
       <img
         src={photoUrl}
         alt={name}
+        loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
-        className={`${className} rounded-xl object-cover border border-slate-200 bg-[#E8F6F4] shrink-0`}
+        className={`${className} rounded-xl object-contain border border-slate-200 bg-[#E8F6F4] shrink-0`}
       />
     );
   }
@@ -212,6 +214,8 @@ export const GalleryVisualCard: React.FC<{
         <img
           src={imageUrl}
           alt={altText}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className={`w-full h-full object-cover transition-transform duration-700 ${

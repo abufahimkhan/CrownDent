@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { INITIAL_CLINIC_DATA } from '../data/initialClinicData.ts';
 import type { Language, PublicClinicPayload } from '../types/clinic.ts';
+import { apiFetch } from '../utils/apiFetch.ts';
 
 interface BookingPrefill {
   treatmentSlug?: string;
@@ -24,7 +25,6 @@ const DEFAULT_PUBLIC: PublicClinicPayload = {
   settings: {
     ...INITIAL_CLINIC_DATA.settings,
     consultationFeeNote: { en: '', bn: '' },
-    whatsappNumber: '',
     secondaryEmail: '',
   },
   treatments: INITIAL_CLINIC_DATA.treatments.filter((t) => t.status === 'published'),
@@ -48,7 +48,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const refreshData = useCallback(async () => {
     try {
-      const res = await fetch('/api/clinic-data');
+      const res = await apiFetch('/api/clinic-data');
       if (res.ok) {
         const json = (await res.json()) as PublicClinicPayload;
         setData(json);

@@ -158,7 +158,13 @@ export const GalleryPage: React.FC = () => {
         </p>
       </div>
 
-      <AnimatedClinicGallery items={data.gallery} lang={lang} showFilterAndMarquee />
+        {data.gallery.length > 0 ? (
+          <AnimatedClinicGallery items={data.gallery} lang={lang} showFilterAndMarquee />
+        ) : (
+          <p className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-600">
+            {lang === 'bn' ? 'ক্লিনিকের অনুমোদিত ছবিগুলো শিগগিরই এখানে যুক্ত হবে।' : 'Approved clinic photographs will appear here soon.'}
+          </p>
+        )}
     </div>
   );
 };

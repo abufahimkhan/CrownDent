@@ -299,7 +299,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
             {doctors.map((doc, idx) => (
               <article
                 key={doc.slug}
@@ -307,8 +307,8 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
                   (idx % 4) + 1
                 } ${doctorsReveal.visible ? 'is-visible' : ''}`}
               >
-                <div className="flex items-start gap-4">
-                  <DoctorPortrait name={tText(doc.name, lang)} photoUrl={doc.photoUrl} />
+                <div className="space-y-4">
+                  <DoctorPortrait name={tText(doc.name, lang)} photoUrl={doc.photoUrl} className="w-full aspect-[4/5]" />
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display font-semibold text-lg text-[#103B4A]">
                       {tText(doc.name, lang)}
@@ -403,7 +403,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
           </div>
 
           {/* 10. Animated Clinic Gallery Spotlight + Grid */}
-          <div
+          {gallery.length > 0 && <div
             className={`cd-reveal cd-stagger-2 ${facilitiesReveal.visible ? 'is-visible' : ''}`}
           >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -425,7 +425,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
             </div>
 
             <AnimatedClinicGallery items={gallery} lang={lang} showFilterAndMarquee={false} />
-          </div>
+          </div>}
         </div>
       </section>
 

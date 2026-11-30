@@ -41,7 +41,7 @@ export const MobileStickyBar: React.FC = () => {
 
         {showWhatsapp && (
           <a
-            href={`https://wa.me/${waDigits}`}
+          href={`https://wa.me/${waDigits}?text=${encodeURIComponent('Hello CrownDent Dental Care, I would like to know more about your dental services and book an appointment.')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center justify-center min-h-[44px] rounded-lg text-[#103B4A] hover:bg-[#E8F6F4] transition-colors text-[11px] font-semibold"

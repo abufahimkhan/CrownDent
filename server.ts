@@ -15,6 +15,7 @@ import {
   isFridayIsoDate,
   validateAndNormalizeBdPhone,
 } from './src/utils/bdPhone.ts';
+import { sendAppointmentEmail } from './src/utils/smtp.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -242,6 +243,22 @@ async function startServer(): Promise<void> {
     next();
   });
 
+  // Allow a separately hosted frontend to call the API only from its configured origin.
+  app.use((req, res, next) => {
+    const allowedOrigin = process.env.PUBLIC_SITE_ORIGIN?.replace(/\/+$/, '');
+    if (allowedOrigin && req.get('origin') === allowedOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    }
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
   // --- SEO: robots.txt & sitemap.xml ---
   app.get('/robots.txt', (req, res) => {
     const baseUrl =
@@ -293,7 +310,7 @@ ${allUrls
     res.json(buildPublicPayload());
   });
 
-  app.post('/api/appointments', (req, res) => {
+  app.post('/api/appointments', async (req, res) => {
     const ip = getClientIp(req);
     if (isRateLimited(`appt:${ip}`, 10, 15 * 60 * 1000)) {
       res.status(429).json({
@@ -342,7 +359,8 @@ ${allUrls
       doctorName = doctor.name.en;
     }
 
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(preferredDate)) {
+    const parsedDate = new Date(`${preferredDate}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(preferredDate) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== preferredDate) {
       res.status(400).json({ error: 'Please choose a valid appointment date.' });
       return;
     }
@@ -418,12 +436,19 @@ ${allUrls
 
     db.appointments.unshift(newRecord);
     saveStore();
+    let emailDelivered = false;
+    try {
+      emailDelivered = await sendAppointmentEmail(newRecord);
+    } catch (error) {
+      console.error('Appointment email delivery failed:', error instanceof Error ? error.message : 'Unknown SMTP error');
+    }
 
     res.status(201).json({
       message:
         'Your appointment request has been received. Our clinic team will contact you to confirm your appointment.',
       referenceId: newRecord.id,
       status: newRecord.status,
+      emailDelivered,
     });
   });
 

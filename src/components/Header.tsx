@@ -103,7 +103,7 @@ export const Header: React.FC = () => {
 
       {/* Section 2: Sticky Navigation Header (Clean 3-Zone Top Bar Contract) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-4 md:gap-8">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 min-h-16 md:min-h-20 flex items-center justify-between gap-3 md:gap-6">
           {/* Zone 1: Brand Title */}
           <a
             href="/"
@@ -111,19 +111,19 @@ export const Header: React.FC = () => {
               e.preventDefault();
               handleNav('/');
             }}
-            className="inline-flex items-center gap-2.5 text-[#103B4A] font-display font-bold text-base md:text-lg tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159C98] rounded"
+            className="inline-flex items-center gap-2 text-[#103B4A] font-display font-bold text-sm md:text-lg tracking-tight whitespace-nowrap min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159C98] rounded"
           >
             {settings.clinicLogoUrl ? (
               <img
                 src={settings.clinicLogoUrl}
                 alt={tText(settings.brandName, lang)}
                 referrerPolicy="no-referrer"
-                className="w-7 h-7 rounded-lg object-contain"
+                className="h-10 md:h-14 w-auto max-w-[160px] sm:max-w-[220px] lg:max-w-[300px] object-contain"
               />
             ) : (
               <CrownDentMark className="w-7 h-7 shrink-0" />
             )}
-            <span>{tText(settings.brandName, lang)}</span>
+            {!settings.clinicLogoUrl && <span>{tText(settings.brandName, lang)}</span>}
           </a>
 
           {/* Zone 2: 5 Single-Line Nav Links */}

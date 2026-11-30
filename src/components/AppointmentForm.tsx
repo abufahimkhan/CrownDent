@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AlertCircle, CheckCircle2, MessageCircle, X } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext.tsx';
 import { UI_COPY, tText } from '../i18n/uiCopy.ts';
+import { CrownDentMark } from './ClinicArtwork.tsx';
+import { apiFetch } from '../utils/apiFetch.ts';
 import {
   getTodayDhakaIsoDate,
   isFridayIsoDate,
@@ -40,11 +42,15 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
   const [consentAccepted, setConsentAccepted] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
+  const submissionLock = useRef(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [submittedResult, setSubmittedResult] = useState<{
     message: string;
     referenceId: string;
     summary: string;
+    whatsappUrl: string;
   } | null>(null);
 
   useEffect(() => {
@@ -56,12 +62,41 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
     }
   }, [bookingPrefill]);
 
+  useEffect(() => {
+    if (!submittedResult) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSubmittedResult(null);
+      if (event.key === 'Tab') {
+        const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button, a[href]');
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', escape);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', escape);
+    };
+  }, [submittedResult]);
+
   const isFriday = isFridayIsoDate(preferredDate);
   const blockedEntry = blockedDates.find((b) => b.date === preferredDate);
   const phoneCheck = mobileNumber.trim() ? validateAndNormalizeBdPhone(mobileNumber) : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionLock.current) return;
     setErrorMsg('');
 
     if (fullName.trim().length < 2) {
@@ -102,9 +137,18 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
       return;
     }
 
+    if (!preferredDate || preferredDate < getTodayDhakaIsoDate()) {
+      setErrorMsg('Please select today or a future date.');
+      return;
+    }
+    if (!preferredTreatmentSlug || !preferredTime) {
+      setErrorMsg('Please select a treatment and preferred time window.');
+      return;
+    }
+    submissionLock.current = true;
     setSubmitting(true);
     try {
-      const res = await fetch('/api/appointments', {
+      const res = await apiFetch('/api/appointments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -136,21 +180,32 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
           : doctors.find((d) => d.slug === preferredDoctorSlug)?.name.en || 'Any Available Dentist';
 
       const summary = [
-        `Appointment Request (${payload.referenceId})`,
-        `Name: ${fullName.trim()}`,
-        `Phone: ${validPhone.normalized}`,
-        `Treatment: ${selectedTreatment}`,
-        `Dentist: ${selectedDoctor}`,
-        `Date: ${preferredDate}`,
-        `Time: ${preferredTime}`,
+        'Hello CrownDent Dental Care,',
+        '',
+        'I would like to request a dental appointment.',
+        '',
+        `Patient Name: ${fullName.trim()}`,
+        `Mobile Number: ${validPhone.normalized}`,
+        `Preferred Treatment: ${selectedTreatment}`,
+        `Preferred Dentist: ${selectedDoctor}`,
+        `Preferred Date: ${preferredDate}`,
+        `Preferred Time: ${preferredTime}`,
+        `Appointment Reference: ${payload.referenceId}`,
+        '',
+        'Please confirm my appointment availability.',
+        'Thank you.',
       ].join('\n');
-
+      const whatsappUrl = `https://wa.me/8801817545869?text=${encodeURIComponent(summary)}`;
       setSubmittedResult({
-        message:
-          'Your appointment request has been received. Our clinic team will contact you to confirm your appointment.',
+        message: 'Your appointment request has been received. Our clinic team will contact you to confirm your appointment.',
         referenceId: payload.referenceId || 'PENDING',
         summary,
+        whatsappUrl,
       });
+      setFullName('');
+      setMobileNumber('');
+      setConsentAccepted(false);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       setBookingPrefill({});
     } catch {
       setErrorMsg(
@@ -159,77 +214,29 @@ export const AppointmentForm: React.FC<{ compact?: boolean }> = ({ compact = fal
           : 'Network error while submitting request. Please call 01817-545869.'
       );
     } finally {
+      submissionLock.current = false;
       setSubmitting(false);
     }
   };
 
   if (submittedResult) {
-    const showWhatsapp = settings.whatsappVerified && Boolean(settings.whatsappNumber.trim());
-    const waDigits = settings.whatsappNumber.replace(/[^\d]/g, '');
-
     return (
-      <div className="rounded-2xl bg-[#E8F6F4] border border-[#159C98]/30 p-6 md:p-8 space-y-5">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-[#159C98] shrink-0 mt-0.5" />
-          <div>
-            <h3 className="font-display font-semibold text-lg text-[#103B4A]">
-              {copy.booking.successHeading}
-            </h3>
-            <p className="text-sm text-[#172B38] mt-1 leading-relaxed">
-              {submittedResult.message}
-            </p>
-            {lang === 'bn' && (
-              <p className="text-sm text-[#103B4A] mt-2 leading-relaxed">
-                আপনার অ্যাপয়েন্টমেন্টের অনুরোধ গৃহীত হয়েছে। সময় নিশ্চিত করতে আমাদের ক্লিনিক টিম শীঘ্রই আপনার সাথে যোগাযোগ করবে।
-              </p>
-            )}
+      <div className="fixed inset-0 z-[100] bg-[#092733]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="appointment-success-heading" className="relative w-full max-w-xl max-h-[92dvh] overflow-y-auto rounded-3xl bg-white p-6 sm:p-8 text-center shadow-2xl cd-slide-fade">
+          <button ref={closeRef} type="button" onClick={() => setSubmittedResult(null)} aria-label="Close appointment confirmation" className="absolute right-4 top-4 rounded-full p-2 hover:bg-slate-100"><X className="w-5 h-5" /></button>
+          <div className="flex justify-center mb-3">{settings.clinicLogoUrl ? <img src={settings.clinicLogoUrl} alt="CrownDent Dental Care" className="h-10 w-auto max-w-[200px] object-contain" /> : <CrownDentMark className="w-9 h-9" />}</div>
+          <div className="mx-auto mb-5 w-16 h-16 rounded-full bg-[#E8F6F4] flex items-center justify-center"><CheckCircle2 className="w-9 h-9 text-[#159C98]" /></div>
+          <h2 id="appointment-success-heading" className="font-display text-2xl font-bold text-[#103B4A]">Appointment Request Submitted Successfully!</h2>
+          <p className="text-sm text-slate-600 mt-3 leading-relaxed">Thank you for choosing CrownDent Dental Care. Your request has been received. Our clinic team will contact you shortly to confirm your appointment. Please press Send in WhatsApp to share the details with us.</p>
+          <div className="text-left bg-[#F6FAFA] rounded-xl border border-[#159C98]/20 p-4 mt-5 text-sm text-[#172B38]">
+            <p className="font-bold text-[#103B4A] mb-2">Reference: {submittedResult.referenceId}</p>
+            <pre className="whitespace-pre-wrap break-words font-sans leading-relaxed">{submittedResult.summary}</pre>
           </div>
-        </div>
-
-        <div className="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1 tabular-nums">
-          <div className="font-semibold text-[#103B4A]">
-            {copy.booking.successRef}: {submittedResult.referenceId}
+          <div className="grid gap-3 mt-5">
+            <a href={submittedResult.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#159C98] text-white font-semibold hover:bg-[#103B4A] transition-colors"><MessageCircle className="w-5 h-5" /> Continue to WhatsApp</a>
+            <button type="button" onClick={() => { setSubmittedResult(null); navigate('/'); }} className="px-4 py-3 rounded-xl border border-slate-300 text-[#103B4A] font-semibold hover:bg-slate-50">Back to Home</button>
           </div>
-          <pre className="whitespace-pre-wrap font-sans text-xs text-slate-700 leading-relaxed">
-            {submittedResult.summary}
-          </pre>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:${settings.appointmentEmail}?subject=${encodeURIComponent(
-              `Appointment Request ${submittedResult.referenceId}`
-            )}&body=${encodeURIComponent(submittedResult.summary)}`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-[#103B4A] hover:bg-slate-50 transition-colors"
-          >
-            <Mail className="w-4 h-4 text-[#159C98]" />
-            {copy.booking.emailSummary}
-          </a>
-
-          {showWhatsapp && (
-            <a
-              href={`https://wa.me/${waDigits}?text=${encodeURIComponent(submittedResult.summary)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#159C98] text-white text-sm font-medium hover:bg-[#103B4A] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              {copy.booking.whatsappSummary}
-            </a>
-          )}
-
-          <button
-            type="button"
-            onClick={() => {
-              setSubmittedResult(null);
-              setFullName('');
-              setMobileNumber('');
-              setConsentAccepted(false);
-            }}
-            className="inline-flex items-center px-4 py-2.5 rounded-lg bg-[#103B4A] text-white text-sm font-medium hover:bg-[#159C98] transition-colors"
-          >
-            {copy.booking.bookAnother}
-          </button>
+          <p className="text-xs text-slate-500 mt-4">Your appointment is subject to confirmation by the clinic.</p>
         </div>
       </div>
     );
