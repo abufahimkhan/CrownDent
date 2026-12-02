@@ -3,11 +3,16 @@ import { Facebook, Mail, MapPin, Phone } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext.tsx';
 import { UI_COPY, tText } from '../i18n/uiCopy.ts';
 import { CrownDentMark } from './ClinicArtwork.tsx';
+import { getGoogleMapsDirectionsUrl } from '../utils/googleMaps.ts';
 
 export const Footer: React.FC = () => {
   const { lang, navigate, data } = useClinic();
   const copy = UI_COPY[lang];
   const { settings, treatments } = data;
+  const directionsUrl = getGoogleMapsDirectionsUrl(
+    settings.googlePlaceId,
+    `${tText(settings.brandName, lang)}, ${tText(settings.address, lang)}`,
+  );
 
   const pageLinks = [
     { label: copy.nav.home, to: '/' },
@@ -101,7 +106,7 @@ export const Footer: React.FC = () => {
             <h3 className="text-sm font-semibold text-white mb-4">{copy.footer.contactTitle}</h3>
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#159C98] shrink-0 mt-0.5" />
-              <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="leading-relaxed hover:text-white hover:underline">{tText(settings.address, lang)}</a>
+              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="leading-relaxed hover:text-white hover:underline">{tText(settings.address, lang)}</a>
             </div>
             <div className="flex items-start gap-2.5">
               <Phone className="w-4 h-4 text-[#159C98] shrink-0 mt-0.5" />

@@ -1371,18 +1371,18 @@ export const INITIAL_CLINIC_DATA: ClinicDatabase = {
     {
       "slug": "dr-ishrukh-sabin",
       "name": {
-        "en": "Dr. Ishrukh Sabin",
-        "bn": "ডা. ইশরুখ সাবিন"
+        "en": "Dr. Ishrukh Bari",
+        "bn": "ডা. ইশরুখ বারী"
       },
-      "qualifications": "BDS, MPH",
+      "qualifications": "BDS, PGT (conservative and endodontics)",
       "designation": {
         "en": "Historical clinic profile — current affiliation pending confirmation",
         "bn": "ডেন্টাল সার্জন (তথ্য অনুমোদনের অপেক্ষায়)"
       },
       "bmdcNumber": "Awaiting clinic confirmation",
       "biography": {
-        "en": "Dr. Ishrukh Sabin is listed on CrownDent’s original dental team with BDS and MPH qualifications. Her clinical photograph is featured in the CrownDent gallery.",
-        "bn": "ডা. ইশরুখ সাবিন ক্রাউনডেন্টের মূল ডেন্টাল টিমে তালিকাভুক্ত। তাঁর প্রকাশিত যোগ্যতা BDS ও MPH।"
+        "en": "Dr. Ishrukh Bari is listed on CrownDent’s original dental team with BDS and PGT (conservative and endodontics) qualifications. Her clinical photograph is featured in the CrownDent gallery.",
+        "bn": "ডা. ইশরুখ বারী ক্রাউনডেন্টের মূল ডেন্টাল টিমে তালিকাভুক্ত। তাঁর প্রকাশিত যোগ্যতা BDS ও PGT (কনজারভেটিভ ও এন্ডোডন্টিক্স)।"
       },
       "clinicalInterests": {
         "en": [

@@ -6,6 +6,7 @@ import { AppointmentForm } from '../components/AppointmentForm.tsx';
 import { ClinicMap } from '../components/ClinicMap.tsx';
 import { AnimatedClinicGallery } from '../components/AnimatedClinicGallery.tsx';
 import { DENTAL_STOCK_PHOTOS } from '../components/TreatmentPhoto.tsx';
+import { getGoogleMapsDirectionsUrl } from '../utils/googleMaps.ts';
 
 const CARD_STRIPES = [
   'border-t-4 border-t-[#159C98]',
@@ -18,6 +19,10 @@ export const AboutPage: React.FC = () => {
   const { lang, navigate, data } = useClinic();
   const { settings } = data;
   const copy = UI_COPY[lang];
+  const directionsUrl = getGoogleMapsDirectionsUrl(
+    settings.googlePlaceId,
+    `${tText(settings.brandName, lang)}, ${tText(settings.address, lang)}`,
+  );
 
   return (
     <div className={`max-w-5xl mx-auto px-4 md:px-6 py-12 md:py-16 space-y-12 cd-animate-hero ${lang === 'bn' ? 'lang-bn' : ''}`}>
@@ -84,7 +89,7 @@ export const AboutPage: React.FC = () => {
           <h2 className="font-display font-semibold text-lg text-[#103B4A]">
             {lang === 'bn' ? 'আমাদের চিকিৎসক ও সেবাসমূহ দেখুন' : 'Explore Services & Clinicians'}
           </h2>
-          <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="block text-sm text-[#172B38]/80 mt-1 hover:underline">
+          <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block text-sm text-[#172B38]/80 mt-1 hover:underline">
             {tText(settings.address, lang)}
           </a>
         </div>
@@ -112,6 +117,10 @@ export const AboutPage: React.FC = () => {
 export const BookAppointmentPage: React.FC = () => {
   const { lang, data } = useClinic();
   const { settings } = data;
+  const directionsUrl = getGoogleMapsDirectionsUrl(
+    settings.googlePlaceId,
+    `${tText(settings.brandName, lang)}, ${tText(settings.address, lang)}`,
+  );
   const hoursText = settings.hoursConfirmed
     ? tText(settings.confirmedHours, lang)
     : tText(settings.unconfirmedHoursMessage, lang);
@@ -147,7 +156,7 @@ export const BookAppointmentPage: React.FC = () => {
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#159C98] shrink-0 mt-0.5" />
-                <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{tText(settings.address, lang)}</a>
+                <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{tText(settings.address, lang)}</a>
               </div>
             </div>
           </div>
@@ -437,6 +446,10 @@ export const FaqPage: React.FC = () => {
 export const ContactPage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }) => {
   const { lang, data } = useClinic();
   const { settings } = data;
+  const directionsUrl = getGoogleMapsDirectionsUrl(
+    settings.googlePlaceId,
+    `${tText(settings.brandName, lang)}, ${tText(settings.address, lang)}`,
+  );
   const hoursText = settings.hoursConfirmed
     ? tText(settings.confirmedHours, lang)
     : tText(settings.unconfirmedHoursMessage, lang);
@@ -459,7 +472,7 @@ export const ContactPage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceede
                 <h2 className="text-xs font-semibold text-slate-500">
                   {lang === 'bn' ? 'ক্লিনিকের ঠিকানা' : 'Address'}
                 </h2>
-                <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-[#103B4A] mt-1 leading-relaxed hover:underline">
+                <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-[#103B4A] mt-1 leading-relaxed hover:underline">
                   {tText(settings.address, lang)}
                 </a>
               </div>
@@ -525,7 +538,6 @@ export const ContactPage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceede
             clinicName={tText(settings.brandName, lang)}
             address={tText(settings.address, lang)}
             landmarkNote={tText(settings.landmarkNote, lang)}
-            shareUrl={settings.googleMapsShareUrl}
             lang={lang}
             quotaExceeded={quotaExceeded}
           />

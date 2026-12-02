@@ -17,6 +17,7 @@ import { DoctorCard } from '../components/DoctorCard.tsx';
 import { AnimatedClinicGallery } from '../components/AnimatedClinicGallery.tsx';
 import { ClinicMap } from '../components/ClinicMap.tsx';
 import { DENTAL_STOCK_PHOTOS, TreatmentPhoto } from '../components/TreatmentPhoto.tsx';
+import { getGoogleMapsDirectionsUrl } from '../utils/googleMaps.ts';
 
 const SOFT_CARD_THEMES = [
   'bg-[#E8F6F4] border-[#159C98]/25 hover:bg-[#DFF3F0] hover:border-[#159C98]/55',
@@ -29,6 +30,10 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
   const { lang, navigate, data } = useClinic();
   const copy = UI_COPY[lang];
   const { settings, treatments, doctors, gallery, testimonials, faqs, blogPosts } = data;
+  const directionsUrl = getGoogleMapsDirectionsUrl(
+    settings.googlePlaceId,
+    `${tText(settings.brandName, lang)}, ${tText(settings.address, lang)}`,
+  );
   const clinicPhotos = gallery.filter((item) => item.category.en === 'Our Clinic');
   const [openFaqId, setOpenFaqId] = useState<string | null>(faqs[0]?.id || null);
 
@@ -103,7 +108,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
               <HeroDentalPhoto
                 addressLabel={tText(settings.address, lang)}
                 hoursLabel={hoursText}
-                mapsUrl={settings.googleMapsShareUrl}
+                mapsUrl={directionsUrl}
               />
             </div>
           </div>
@@ -650,7 +655,7 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
                   <h3 className="text-xs font-semibold text-slate-500">
                     {lang === 'bn' ? 'ঠিকানা' : 'Clinic Address'}
                   </h3>
-                  <a href={settings.googleMapsShareUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-[#103B4A] mt-1 leading-relaxed hover:underline">
+                  <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-[#103B4A] mt-1 leading-relaxed hover:underline">
                     {tText(settings.address, lang)}
                   </a>
                 </div>
@@ -707,7 +712,6 @@ export const HomePage: React.FC<{ quotaExceeded: boolean }> = ({ quotaExceeded }
                 clinicName={tText(settings.brandName, lang)}
                 address={tText(settings.address, lang)}
                 landmarkNote={tText(settings.landmarkNote, lang)}
-                shareUrl={settings.googleMapsShareUrl}
                 lang={lang}
                 quotaExceeded={quotaExceeded}
               />

@@ -1,25 +1,23 @@
 import React from 'react';
 import { Navigation } from 'lucide-react';
 import type { Language } from '../types/clinic.ts';
+import { getGoogleMapsDirectionsUrl } from '../utils/googleMaps.ts';
 
 interface ClinicMapProps {
   placeId: string;
   clinicName: string;
   address: string;
   landmarkNote: string;
-  shareUrl: string;
   lang: Language;
   quotaExceeded: boolean;
 }
 
 export const ClinicMap: React.FC<ClinicMapProps> = ({
-  placeId, clinicName, address, landmarkNote, shareUrl, lang,
+  placeId, clinicName, address, landmarkNote, lang,
 }) => {
   const query = `${clinicName}, ${address}`;
   const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
-  const directionsUrl = placeId
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicName)}&query_place_id=${encodeURIComponent(placeId)}`
-    : shareUrl;
+  const directionsUrl = getGoogleMapsDirectionsUrl(placeId, query);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">

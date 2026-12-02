@@ -1,7 +1,8 @@
 import React from 'react';
 import { Calendar, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext.tsx';
-import { UI_COPY } from '../i18n/uiCopy.ts';
+import { UI_COPY, tText } from '../i18n/uiCopy.ts';
+import { getGoogleMapsDirectionsUrl } from '../utils/googleMaps.ts';
 
 export const MobileStickyBar: React.FC = () => {
   const { lang, route, navigate, data } = useClinic();
@@ -13,6 +14,10 @@ export const MobileStickyBar: React.FC = () => {
 
   const showWhatsapp = settings.whatsappVerified && Boolean(settings.whatsappNumber.trim());
   const waDigits = settings.whatsappNumber.replace(/[^\d]/g, '');
+  const directionsUrl = getGoogleMapsDirectionsUrl(
+    settings.googlePlaceId,
+    `${tText(settings.brandName, lang)}, ${tText(settings.address, lang)}`,
+  );
 
   return (
     <div
@@ -30,7 +35,7 @@ export const MobileStickyBar: React.FC = () => {
         </a>
 
         <a
-          href={settings.googleMapsShareUrl}
+          href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center min-h-[44px] rounded-lg text-[#103B4A] hover:bg-[#E8F6F4] transition-colors text-[11px] font-semibold"
